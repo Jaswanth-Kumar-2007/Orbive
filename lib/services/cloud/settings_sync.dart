@@ -101,6 +101,9 @@ class SettingsSync {
       final overlay = (await gw.execute('system', 'overlay_status', {})).data;
       final a11y = (await gw.execute('system', 'accessibility_status', {})).data;
       final notif = (await gw.execute('system', 'notification_status', {})).data;
+      final reg = await ref.read(skillRegistryProvider.future);
+      final maps = ref.read(appMapStoreProvider);
+      await maps.ensureLoaded();
       final data = <String, dynamic>{
         'prefs': _prefs(p),
         'status': {
@@ -109,6 +112,13 @@ class SettingsSync {
           'appVersion': info['app_version'] ?? '',
           'cursor': overlay['running'] == 'true',
           'alwaysListening': ref.read(voiceProvider).standby,
+          // Counts only, for the admin overview: apps whose buttons Orbive has learned, and skills on the phone.
+          'appsChecked': (maps.learnedJson['apps'] as Map?)?.length ?? 0,
+          'skills': {
+            'total': reg.all.length,
+            'downloaded': reg.all.where((s) => !s.builtIn).length,
+            'on': reg.all.where((s) => s.enabled).length,
+          },
           'callAssistant': ref.read(callAssistantProvider).enabled,
           'providers': [for (final c in book.configs.where(book.isUsable)) '${c.displayName} (${c.model})'].take(8).toList(),
           'permissions': {

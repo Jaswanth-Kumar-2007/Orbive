@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
+import { GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, getRedirectResult, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut } from "firebase/auth";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
 import { auth, configured, db } from "./firebase.js";
 import { usePhones, useUsers } from "./data.js";
@@ -10,12 +10,25 @@ import PhoneCard from "./Phone.jsx";
 import Skills from "./Skills.jsx";
 import Users, { UserDetail } from "./Users.jsx";
 
+// Google sign-in: a pop-up first; if the browser blocks it (Edge often does), continue in this same tab with a redirect.
+async function googleSignIn() {
+  const provider = new GoogleAuthProvider();
+  try { await signInWithPopup(auth, provider); } catch (e) {
+    const c = e?.code ?? "";
+    if (c.includes("popup-blocked") || c.includes("operation-not-supported")) { await signInWithRedirect(auth, provider); return; }
+    throw e;
+  }
+}
+
 function Login() {
   const [email, setEmail] = useState("");
   const [pass, setPass] = useState("");
   const [err, setErr] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
+  useEffect(() => { // back from the Google page after a redirect sign-in: show why it failed, if it did
+    if (auth) getRedirectResult(auth).catch((e) => setErr(`Google sign-in did not finish (${e?.code ?? "unknown"}).`));
+  }, []);
   async function run(f, failed) {
     setErr("");
     setInfo("");
@@ -38,7 +51,7 @@ function Login() {
         <label>Email<input type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label>Password<input type="password" required autoComplete="current-password" value={pass} onChange={(e) => setPass(e.target.value)} /></label>
         <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-        <button type="button" className="ghost" disabled={busy} onClick={() => run(() => signInWithPopup(auth, new GoogleAuthProvider()), "Google sign-in did not work.")}>Continue with Google</button>
+        <button type="button" className="ghost" disabled={busy} onClick={() => run(googleSignIn, "Google sign-in did not work.")}>Continue with Google</button>
         <button type="button" className="link" disabled={busy} onClick={() => (email.includes("@")
           ? run(async () => { await sendPasswordResetEmail(auth, email.trim()); setInfo("If that email has an account, a reset link is on its way."); }, "The reset email could not be sent.")
           : setErr("Type your email first."))}>Forgot password</button>

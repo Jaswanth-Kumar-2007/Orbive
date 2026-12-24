@@ -21,6 +21,7 @@ export default function Devices() {
     <>
       <h2>Button maps</h2>
       <p className="muted">Where each phone has learned that app buttons are. No screen text or messages.</p>
+      {items && items.length > 0 && <p><b>{items.reduce((n, d) => n + (d.appCount ?? 0), 0)}</b> apps checked on <b>{items.length}</b> phones.</p>}
       {msg && <p className="err">{msg}</p>}
       {items === null ? <p className="muted">Loading…</p> : items.length === 0 ? <p className="empty">No phone has saved its button map yet.</p> : (
         <ul>{items.map((d) => (

@@ -44,8 +44,38 @@ class _SkillsScreenState extends ConsumerState<SkillsScreen> {
               if (items.isEmpty) {
                 return const Center(child: Text('The cloud catalog is empty.'));
               }
+              final have = {for (final s in ref.read(skillRegistryProvider).valueOrNull?.all ?? const []) s.skill.name};
+              final missing = [for (final s in items) if (!have.contains(s.name)) s];
               return ListView(
                 children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                    child: Row(children: [
+                      Expanded(child: Text('${items.length} skills in the catalog · ${items.length - missing.length} on this phone', style: const TextStyle(fontWeight: FontWeight.w700))),
+                      FilledButton.icon(
+                        icon: const Icon(Icons.download_for_offline_outlined),
+                        label: Text(missing.isEmpty ? 'All downloaded' : 'Download all (${missing.length})'),
+                        onPressed: missing.isEmpty
+                            ? null
+                            : () async {
+                                final messenger = ScaffoldMessenger.of(context);
+                                Navigator.pop(ctx);
+                                var ok = 0, bad = 0;
+                                messenger.showSnackBar(SnackBar(content: Text('Downloading ${missing.length} skills…')));
+                                for (final s in missing) {
+                                  try {
+                                    final pk = await cloud.fetch(s);
+                                    final err = await ref.read(skillControllerProvider).install(pk.skillMd, manifest: pk.manifestYaml);
+                                    err == null ? ok++ : bad++;
+                                  } catch (_) {
+                                    bad++;
+                                  }
+                                }
+                                messenger.showSnackBar(SnackBar(content: Text('Downloaded $ok skills${bad > 0 ? ', $bad could not be installed' : ''}. They are all switched OFF until you turn them on.')));
+                              },
+                      ),
+                    ]),
+                  ),
                   const Padding(
                     padding: EdgeInsets.fromLTRB(16, 16, 16, 4),
                     child: Text(

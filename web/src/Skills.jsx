@@ -107,7 +107,7 @@ export default function Skills() {
           ))}
         </ul>
       )}
-      <p className="muted">{items?.length ?? 0} skills in the public catalog.</p>
+      <p className="muted">{items?.length ?? 0} skills in the public catalog. Users can download them one by one, or all at once, from Skills → cloud icon in the app.</p>
     </>
   );
 }

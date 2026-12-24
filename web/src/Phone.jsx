@@ -79,6 +79,8 @@ export default function PhoneCard({ phone, onChat }) {
             {Object.entries(PERMISSIONS).map(([k, label]) => <span key={k} className={`chip ${st.permissions?.[k] ? "good" : "bad"}`}>{label}: {st.permissions?.[k] ? "on" : "off"}</span>)}
           </div>
           <dl>
+            {st.appsChecked != null && <><dt>Apps checked</dt><dd>{st.appsChecked}</dd></>}
+            {st.skills && <><dt>Skills</dt><dd>{st.skills.total} on the phone · {st.skills.downloaded} downloaded · {st.skills.on} switched on</dd></>}
             <dt>AI providers</dt><dd>{st.providers?.length ? st.providers.join(", ") : "None set up"}</dd>
             <dt>Cursor</dt><dd>{st.cursor ? "On" : "Off"}</dd>
             <dt>Always listening</dt><dd>{st.alwaysListening ? "On" : "Off"}</dd>
