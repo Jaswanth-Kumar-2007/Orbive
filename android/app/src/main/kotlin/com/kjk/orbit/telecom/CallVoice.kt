@@ -2,6 +2,7 @@ package com.kjk.orbit.telecom
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
@@ -41,8 +42,17 @@ object CallVoice {
         }
     }
 
+    /** A wired or USB headset (or audio adapter) is connected. Its jack can carry the assistant's voice into the call as a microphone. */
+    fun headsetConnected(ctx: Context): Boolean {
+        val am = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        val types = setOf(AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_USB_HEADSET, AudioDeviceInfo.TYPE_USB_DEVICE)
+        return runCatching { am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any { it.type in types } }.getOrDefault(false)
+    }
+
     fun prepare(ctx: Context, on: Boolean) {
         val am = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        // With a headset or adapter plugged in, the call stays on it: no loudspeaker and no volume changes, so the cable carries the voice.
+        if (on && headsetConnected(ctx)) { ensure(ctx); return }
         runCatching { am.isSpeakerphoneOn = on }
         if (on && android.os.Build.VERSION.SDK_INT >= 31) runCatching {
             am.availableCommunicationDevices.firstOrNull { it.type == android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }?.let { am.setCommunicationDevice(it) }
@@ -71,7 +81,8 @@ object CallVoice {
         // Media volume can be muted, and some phones (vivo) refuse to let apps raise it: the voice would be silent.
         // The call stream always has some volume, so use that instead.
         val am = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        inCallPath = inCall || am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0 || am.isStreamMute(AudioManager.STREAM_MUSIC)
+        // On a headset or adapter, speak as ordinary media: it goes out through the jack, outside the call's echo canceller.
+        inCallPath = !headsetConnected(ctx) && (inCall || am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0 || am.isStreamMute(AudioManager.STREAM_MUSIC))
         ensure(ctx)
         speaking = true
         if (!ready) { pending = Triple(text, lang, rate); return }

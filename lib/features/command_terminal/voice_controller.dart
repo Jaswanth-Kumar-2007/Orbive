@@ -1,3 +1,4 @@
+import '../../core/privacy_flag.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -231,6 +232,7 @@ class VoiceController extends Notifier<VoiceState> {
 
   /// Start or end a live conversation.
   Future<void> setLive(bool on) async {
+    if (on && PrivacyFlag.on) return; // privacy mode: the microphone never opens
     _restart?.cancel();
     if (!on) {
       _remember(false);
@@ -273,6 +275,7 @@ class VoiceController extends Notifier<VoiceState> {
   }
 
   Future<void> _open() async {
+    if (PrivacyFlag.on) return;
     if (_voice.isListening || _paused) return;
     if (_media && !_oneShot) return;
     if (state.live || state.standby) {

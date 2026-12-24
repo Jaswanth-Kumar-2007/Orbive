@@ -32,8 +32,14 @@ class OverlayController extends AsyncNotifier<OverlayState> {
   Future<void> setEnabled(bool on) async {
     final gw = ref.read(nativeGatewayProvider);
     if (!on) {
-      await ref.read(voiceProvider.notifier).sleep();
-      await gw.execute('system', 'overlay_stop');
+      // Remove the cursor first, so a slow or failing microphone shutdown can never leave it on screen.
+      try {
+        await gw.execute('system', 'overlay_stop');
+      } finally {
+        try {
+          await ref.read(voiceProvider.notifier).sleep();
+        } catch (_) {}
+      }
     } else {
       var cur = await _read();
       if (!cur.granted) {

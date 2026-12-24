@@ -7,7 +7,39 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/language/language.dart';
 import 'accessibility_controller.dart';
 import 'overlay_controller.dart';
+import 'privacy_controller.dart';
 import '../../l10n/gen/app_localizations.dart';
+
+/// One switch that stops everything Orbive does by itself, until you turn it off.
+class _PrivacyCard extends ConsumerWidget {
+  const _PrivacyCard();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final on = ref.watch(privacyProvider).value ?? false;
+    final cs = Theme.of(context).colorScheme;
+    return Card(
+      color: on ? cs.primaryContainer : null,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(on ? Icons.shield : Icons.shield_outlined),
+            const SizedBox(width: 12),
+            Expanded(child: Text('Privacy mode', style: Theme.of(context).textTheme.titleMedium)),
+            Switch(value: on, onChanged: (v) => ref.read(privacyProvider.notifier).set(v)),
+          ]),
+          const SizedBox(height: 8),
+          Text(
+            on
+                ? 'Privacy mode is ON. There is no cursor, no listening, no reading of notifications, no call assistant, no screen sharing and no website link, and nothing runs in the background. Orbive only works while you use the app, and it does not act on your phone. Switch it off to use Orbive normally. The cursor and always-listening stay off until you turn them on yourself.'
+                : 'Switch this on to stop everything Orbive does by itself: the cursor, the microphone, notification reading, the AI call assistant, screen sharing, the website link and all background services. It is also in the cursor notification, so you can use it without opening the app.',
+            style: TextStyle(color: on ? cs.onPrimaryContainer : cs.onSurfaceVariant),
+          ),
+        ]),
+      ),
+    );
+  }
+}
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -24,6 +56,8 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const _PrivacyCard(),
+          const SizedBox(height: 8),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),

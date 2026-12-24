@@ -1,3 +1,5 @@
+import '../../core/privacy_flag.dart';
+import 'privacy_controller.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,6 +51,11 @@ class OverlayLink {
     try {
       // Always on: the Quick Settings tile and the capsule read this state too.
       final gw = ref.read(nativeGatewayProvider);
+      // Privacy mode can be switched on from the cursor notification while the app is in the background.
+      final pm = await gw.execute('system', 'privacy_status');
+      final isOn = pm.data['on'] == 'true';
+      if (isOn != PrivacyFlag.on) await ref.read(privacyProvider.notifier).sync(isOn);
+      if (isOn) return;
       final s = ref.read(agentSessionProvider);
       final v = ref.read(voiceProvider);
       final idle = !s.active && s.phase != AgentPhase.paused;

@@ -46,7 +46,7 @@ object AiCallRules {
 
     private fun root(c: Context) = runCatching { JSONObject(c.getSharedPreferences("calls", Context.MODE_PRIVATE).getString("ai_calls", "{}")!!) }.getOrDefault(JSONObject())
 
-    fun enabled(c: Context) = root(c).optBoolean("enabled", false)
+    fun enabled(c: Context) = !com.kjk.orbit.overlay.PrivacyMode.on(c) && root(c).optBoolean("enabled", false)
 
     fun rules(c: Context): List<AiCallRule> {
         val a: JSONArray = root(c).optJSONArray("rules") ?: return emptyList()

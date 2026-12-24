@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-Orbive.apk-FFFFFF?style=for-the-badge&logo=android&logoColor=white&labelColor=000000" alt="Download the APK"></a>
-  <a href="RELEASE_NOTES.md"><img src="https://img.shields.io/badge/Release-v1.0.2-444444?style=for-the-badge&labelColor=000000" alt="Release v1.0.2"></a>
+  <a href="RELEASE_NOTES.md"><img src="https://img.shields.io/badge/Release-v2.0.0-444444?style=for-the-badge&labelColor=000000" alt="Release v2.0.0"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" alt="Flutter">

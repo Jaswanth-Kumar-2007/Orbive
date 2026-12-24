@@ -15,6 +15,7 @@ class OrbitNotificationListener : NotificationListenerService() {
     override fun onListenerDisconnected() { if (instance === this) instance = null; super.onListenerDisconnected() }
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
+        if (com.kjk.orbit.overlay.PrivacyMode.on(this)) return // privacy mode: read nothing
         if (sbn.packageName in com.kjk.orbit.telecom.WhatsAppCalls.packages) runCatching { com.kjk.orbit.telecom.WhatsAppCalls.posted(this, sbn) }
         if (sbn.packageName == packageName) return
         if (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return

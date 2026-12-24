@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_providers.dart';
 import '../../shared/widgets/orb.dart';
+import '../settings/privacy_controller.dart';
 import 'voice_controller.dart';
 
 class TerminalScreen extends ConsumerStatefulWidget {
@@ -59,6 +60,14 @@ class _TerminalScreenState extends ConsumerState<TerminalScreen> {
       appBar: AppBar(
         title: const Text('ORBIVE'),
         actions: [
+          Builder(builder: (context) {
+            final priv = ref.watch(privacyProvider).value ?? false;
+            return IconButton(
+              tooltip: priv ? 'Privacy mode is on. Tap to turn it off' : 'Turn on privacy mode',
+              icon: Icon(priv ? Icons.shield : Icons.shield_outlined),
+              onPressed: () => ref.read(privacyProvider.notifier).set(!priv),
+            );
+          }),
           IconButton(
             tooltip: 'Live agent',
             icon: const Icon(Icons.sensors),

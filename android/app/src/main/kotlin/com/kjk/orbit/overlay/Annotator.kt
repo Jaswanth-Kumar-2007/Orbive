@@ -109,7 +109,18 @@ object Pointer {
     private var view: PointerView? = null
     private var wm: WindowManager? = null
     // While cursor mode or a voice session is on the arrow stays on screen, also when the microphone sleeps.
-    private val sleep = Runnable { if (!(OverlayService.running || OverlayBus.live || OverlayBus.awake)) goHome() }
+    // A "live"/"awake" flag only counts while the app's Dart side is alive (it beats every second or so). If the user quit the app,
+    // those flags are stale and must not keep the arrow on screen. This also re-checks itself while the arrow is shown.
+    private fun wanted(): Boolean {
+        val dartAlive = System.currentTimeMillis() - OverlayBus.lastBeat < 6000
+        return OverlayService.running || ((OverlayBus.live || OverlayBus.awake) && dartAlive)
+    }
+    private val sleep = object : Runnable {
+        override fun run() {
+            if (view == null) return
+            if (!wanted()) goHome() else main.postDelayed(this, 3000)
+        }
+    }
 
     // Where the cursor was, as fractions of the screen, so it comes back to the same place.
     @Volatile private var lastFx = 0.5f
@@ -141,6 +152,7 @@ object Pointer {
 
     fun move(context: Context, x: Float, y: Float, ms: Long, note: String): NativeResult {
         val app = context.applicationContext
+        if (PrivacyMode.on(app)) return NativeResult(ok = false, errorCode = "privacy_mode", message = "Privacy mode is on.", data = emptyMap())
         if (!Settings.canDrawOverlays(app)) return NativeResult(ok = false, errorCode = "overlay_permission", message = "Allow \"Display over other apps\" to show the pointer.", data = emptyMap())
         main.post {
             if (view == null) {
@@ -217,7 +229,9 @@ object Pointer {
         v.home(ox, oy, toOrb) { hide() }
     }
 
+    /** Removes the arrow at once, from any thread. */
     fun hide() {
+        if (Looper.myLooper() != Looper.getMainLooper()) { main.post { hide() }; return }
         main.removeCallbacks(sleep)
         view?.let {
             val s = Annotator.screen(it.context.applicationContext)

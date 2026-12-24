@@ -33,6 +33,14 @@ export default function Chat({ user, admin, phones, selected, select }) {
       await addDoc(collection(db, path, "chat"), { role: "user", text: t.slice(0, 6000), at: serverTimestamp(), status: "pending" });
     } catch (x) { setText(t); setErr(`Not sent: ${x.message ?? x}`); }
   }
+  // The phone is waiting for a yes or no. Only the phone's own owner can answer from here (an admin cannot approve on someone else's phone).
+  const waiting = msgs.length > 0 && msgs[msgs.length - 1].status === "approval" ? msgs[msgs.length - 1] : null;
+  async function answer(yes) {
+    setErr("");
+    try {
+      await addDoc(collection(db, path, "chat"), { role: "user", text: yes ? "yes" : "no", at: serverTimestamp(), status: "answer" });
+    } catch (x) { setErr(`Not sent: ${x.message ?? x}`); }
+  }
   async function clear() {
     if (!window.confirm("Delete the messages shown here?")) return;
     try { await Promise.all(msgs.map((m) => deleteDoc(doc(db, path, "chat", m.id)))); } catch (x) { setErr(`Not deleted: ${x.message ?? x}`); }
@@ -57,6 +65,13 @@ export default function Chat({ user, admin, phones, selected, select }) {
             {msgs.map((m) => (
               <div key={m.id} className={`bubble ${m.role}`}>{m.text}{m.role === "user" && STATUS[m.status] && <small>{STATUS[m.status]}</small>}</div>
             ))}
+            {waiting && (
+              <div className="row">
+                {cur.uid === user.uid
+                  ? <><button onClick={() => answer(true)}>Approve</button><button className="ghost" onClick={() => answer(false)}>Deny</button></>
+                  : <p className="muted">Waiting for the phone owner to approve on the phone.</p>}
+              </div>
+            )}
             <div ref={endRef} />
           </div>
           <form onSubmit={send} className="row">
@@ -67,7 +82,7 @@ export default function Chat({ user, admin, phones, selected, select }) {
           {!cur.controllable && <p className="err">Sending is locked. On this phone, open Orbive → Settings → Account &amp; website and switch on “Control from website”.</p>}
           {cur.controllable && !cur.online && <p className="muted">This phone is offline. Your message waits and runs only if the phone comes back within 10 minutes.</p>}
           <div className="row spread">
-            <p className="muted">Sending messages and posting still need a yes on the phone itself.</p>
+            <p className="muted">Sending messages and posting need a yes: say it or tap it on the phone, or tap Approve here (phone owner only).</p>
             {cur.uid === user.uid && msgs.length > 0 && <button className="ghost" onClick={clear}>Clear chat</button>}
           </div>
         </div>

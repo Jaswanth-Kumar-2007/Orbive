@@ -42,6 +42,7 @@ import 'core/providers/ai_provider.dart';
 import 'core/providers/provider_config.dart';
 import 'core/providers/provider_factory.dart';
 import 'core/providers/provider_router.dart';
+import 'core/privacy_flag.dart';
 import 'core/security/secure_store.dart';
 import 'core/security/tool_registry.dart';
 import 'services/android_bridge/native_gateway.dart';
@@ -436,17 +437,40 @@ void Function(bool waiting, String tool)? approvalObserver;
 /// Shows a confirmation dialog for sensitive tools.
 Future<bool> confirmWithDialog(
   ToolDefinition tool,
-  Map<String, dynamic> args,
-) async {
+  Map<String, dynamic> args, {
+  Ref? ref,
+}) async {
   final ctx = rootNavigatorKey.currentContext;
   if (ctx == null) return false;
   approvalObserver?.call(true, tool.id);
+  // The same question can be answered by voice ("yes" / "no"), by typing, or from the website.
+  final answer = Completer<bool>();
+  VoiceConfirm._c = answer;
+  final shortDesc = tool.description.length > 140 ? '${tool.description.substring(0, 140)}…' : tool.description;
+  VoiceConfirm.asking.value = 'Waiting for approval: $shortDesc. Reply yes or no.';
+  if (ref != null) {
+    unawaited(() async {
+      try {
+        final voice = ref.read(voiceProvider.notifier);
+        await voice.pauseForSpeech();
+        await ref
+            .read(speakerProvider)
+            .speak('Allow this action? $shortDesc. Say yes or no.', ref.read(prefsProvider).value?.speechRate ?? 0.5)
+            .timeout(const Duration(seconds: 20), onTimeout: () {});
+        voice.resumeAfterSpeech();
+      } catch (_) {}
+    }());
+  }
   // Nobody at the phone (a website command, say): treat no answer as "no" so Orbive is not stuck waiting.
   BuildContext? open;
   final expire = Timer(const Duration(minutes: 2), () {
     final o = open;
     if (o != null && o.mounted) Navigator.pop(o, false);
   });
+  unawaited(answer.future.then((v) {
+    final o = open;
+    if (o != null && o.mounted) Navigator.pop(o, v);
+  }));
   final ok = await showDialog<bool>(
     context: ctx,
     builder: (c) {
@@ -469,6 +493,9 @@ Future<bool> confirmWithDialog(
   );
   expire.cancel();
   open = null;
+  if (!answer.isCompleted) answer.complete(ok ?? false);
+  if (identical(VoiceConfirm._c, answer)) VoiceConfirm._c = null;
+  VoiceConfirm.asking.value = null;
   approvalObserver?.call(false, tool.id);
   return ok ?? false;
 }
@@ -476,6 +503,16 @@ Future<bool> confirmWithDialog(
 /// A spoken (or typed) yes/no for sending a message. "Continue" sends; "cancel" does not.
 class VoiceConfirm {
   static Completer<bool>? _c;
+  /// What Orbive is waiting for an answer to (null when nothing). The website link shows it in the live chat.
+  static final asking = ValueNotifier<String?>(null);
+
+  /// An answer that came from the website's Approve / Deny button.
+  static bool answer(bool yes) {
+    final c = _c;
+    if (c == null || c.isCompleted) return false;
+    c.complete(yes);
+    return true;
+  }
   // The WHOLE phrase must be an answer: "send a message to Ravi" or "yes but change it" is not a yes.
   static final _yes = RegExp(r"^(?:(?:ok(?:ay)?|yes|yeah)[ ,]+)?(?:ok(?:ay)?|yes|yeah|yep|continue|go ahead|send(?: it)?(?: now)?|confirm|proceed)(?: please)?[.! ]*$", caseSensitive: false);
   static final _no = RegExp(r"^(?:(?:no|please)[ ,]+)?(?:no|nope|cancel(?: it| that)?|stop(?: it)?|don'?t(?: send(?: it)?)?|do not send(?: it)?|wait|never ?mind|abort|discard|clear|wrong)[.! ]*$", caseSensitive: false);
@@ -513,7 +550,7 @@ bool _isSendAction(ToolDefinition tool, Map<String, dynamic> args) =>
 ConfirmHandler confirmFor(Ref ref) => (tool, args) async {
       // A draft is only typed into the box and never sent, so it needs no question.
       if (tool.id == 'app_do' && '${args['action']}'.startsWith('draft_message')) return true;
-      if (!_isSendAction(tool, args)) return confirmWithDialog(tool, args);
+      if (!_isSendAction(tool, args)) return confirmWithDialog(tool, args, ref: ref);
       final to = '${args['contact'] ?? args['to'] ?? 'them'}';
       final body = '${args['text'] ?? args['body'] ?? ''}';
       final nth = args['nth'] == null ? '' : ' (number ${args['nth']})';
@@ -529,6 +566,7 @@ ConfirmHandler confirmFor(Ref ref) => (tool, args) async {
       approvalObserver?.call(true, tool.id);
       final c = Completer<bool>();
       VoiceConfirm._c = c;
+      VoiceConfirm.asking.value = 'Waiting for approval: $prompt';
       try {
         final voice = ref.read(voiceProvider.notifier);
         await voice.pauseForSpeech();
@@ -540,6 +578,7 @@ ConfirmHandler confirmFor(Ref ref) => (tool, args) async {
         return await c.future.timeout(const Duration(seconds: 40), onTimeout: () => false);
       } finally {
         VoiceConfirm._c = null;
+        VoiceConfirm.asking.value = null;
         messenger?.hideCurrentSnackBar();
         approvalObserver?.call(false, tool.id);
       }
@@ -960,6 +999,11 @@ class TerminalNotifier extends Notifier<TerminalState> {
   Future<void> send(String text, {String? modelText, bool remote = false}) async {
     final t = text.trim();
     if (t.isEmpty) return;
+    if (PrivacyFlag.on) {
+      // Privacy mode: nothing is sent to an AI or run on the phone.
+      state = TerminalState(items: [...state.items, UserItem(t), const AssistantItem('Privacy mode is on, so Orbive is not acting. Turn it off in Settings to use commands.', isError: true)]);
+      return;
+    }
     // "continue" / "cancel" answers a message waiting to be sent. A website message can never do that.
     if (!remote && VoiceConfirm.offer(t)) return;
     final newLang = state.busy ? null : languageRequest(t);

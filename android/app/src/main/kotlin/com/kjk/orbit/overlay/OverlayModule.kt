@@ -53,8 +53,12 @@ class OverlayModule(private val context: Context) {
     }
 
     fun stop(): NativeResult {
-        context.getSharedPreferences("overlay", Context.MODE_PRIVATE).edit().putBoolean("enabled", false).apply()
-        context.startService(Intent(context, OverlayService::class.java).setAction(OverlayService.ACTION_STOP))
+        // "always_on" records that the user has made their own choice, so the default of "cursor on" never turns it back on.
+        context.getSharedPreferences("overlay", Context.MODE_PRIVATE).edit().putBoolean("enabled", false).putBoolean("always_on", true).apply()
+        OverlayBus.live = false; OverlayBus.awake = false; OverlayBus.standby = false
+        Pointer.hide() // gone immediately, even if the service cannot be reached
+        runCatching { context.startService(Intent(context, OverlayService::class.java).setAction(OverlayService.ACTION_STOP)) }
+        OverlayService.instance?.stopSelf()
         return NativeResult(ok = true, data = emptyMap())
     }
 
@@ -80,9 +84,10 @@ object OverlayAutoStart {
         try {
             val p = context.getSharedPreferences("overlay", Context.MODE_PRIVATE)
             // The cursor is always on unless the user turns it off after this default was introduced.
+            if (PrivacyMode.on(context)) return
             if (!p.getBoolean("always_on", false) && Settings.canDrawOverlays(context)) p.edit().putBoolean("always_on", true).putBoolean("enabled", true).apply()
             val on = p.getBoolean("enabled", false)
-            if (on && Settings.canDrawOverlays(context) && !OverlayService.running) {
+            if (on && !PrivacyMode.on(context) && Settings.canDrawOverlays(context) && !OverlayService.running) {
                 context.startForegroundService(Intent(context, OverlayService::class.java))
             }
         } catch (_: Exception) {

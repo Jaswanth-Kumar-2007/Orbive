@@ -44,6 +44,16 @@ object StopChip {
         }
         v.contentDescription = "Stop Orbive"
         runCatching { w.addView(v, lp); view = v; wm = w }
+        main.postDelayed(watch, 4000)
+    }
+
+    // If the app was quit while a task was running, nothing would ever hide the chip: remove it when the app stops answering.
+    private val watch = object : Runnable {
+        override fun run() {
+            if (view == null) return
+            if (System.currentTimeMillis() - OverlayBus.lastBeat > 10000) { view?.let { runCatching { wm?.removeView(it) } }; view = null; StopChipState.keep = false }
+            else main.postDelayed(this, 4000)
+        }
     }
 
     fun hide() = main.post {

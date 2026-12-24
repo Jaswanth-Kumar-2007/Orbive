@@ -6,6 +6,7 @@ import com.kjk.orbit.calendar.CalendarModule
 import com.kjk.orbit.files.FilesModule
 import com.kjk.orbit.media.MediaModule
 import com.kjk.orbit.overlay.OverlayBus
+import com.kjk.orbit.overlay.PrivacyMode
 import com.kjk.orbit.reminders.ReminderModule
 import com.kjk.orbit.notifications.NotificationModule
 import com.kjk.orbit.overlay.OverlayModule
@@ -38,7 +39,25 @@ class BridgeImpl(
 
     override fun ping(): String = "orbit-native-ok"
 
-    override fun execute(request: NativeRequest): NativeResult =
+    /** Allowed while privacy mode is on: reading what is switched on, and the privacy switch itself. Everything else is refused. */
+    private val allowedInPrivacy = setOf(
+        "system" to "privacy_status", "system" to "privacy_set", "system" to "overlay_status", "system" to "permission_status",
+        "system" to "accessibility_status", "system" to "notification_status", "system" to "accessibility_settings",
+        "system" to "notification_settings", "system" to "overlay_permission", "phone-control" to "device_info",
+    )
+
+    override fun execute(request: NativeRequest): NativeResult {
+        val key = request.skill to request.action
+        if (key == ("system" to "privacy_set")) PrivacyMode.set(appContext, request.params["on"] == "true")
+        if (key == ("system" to "privacy_status") || key == ("system" to "privacy_set"))
+            return NativeResult(ok = true, data = mapOf("on" to PrivacyMode.on(appContext).toString()))
+        if (PrivacyMode.on(appContext) && key !in allowedInPrivacy) {
+            return NativeResult(ok = false, errorCode = "privacy_mode", message = "Privacy mode is on, so Orbive is not acting on the phone. Turn it off in Settings to continue.", data = emptyMap())
+        }
+        return run(request)
+    }
+
+    private fun run(request: NativeRequest): NativeResult =
         when (request.skill to request.action) {
             "phone-control" to "list_applications" -> phone.listApplications(
                 request.params["query"],

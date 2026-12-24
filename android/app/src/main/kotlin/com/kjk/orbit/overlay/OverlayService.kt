@@ -24,17 +24,19 @@ class OverlayService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
-                getSharedPreferences("overlay", MODE_PRIVATE).edit().putBoolean("enabled", false).apply()
+                getSharedPreferences("overlay", MODE_PRIVATE).edit().putBoolean("enabled", false).putBoolean("always_on", true).apply()
                 OverlayBus.actions.add("mode_off")
+                OverlayBus.live = false; OverlayBus.awake = false; OverlayBus.standby = false; OverlayBus.active = false
                 running = false
                 Pointer.hide()
                 stopSelf()
                 return START_NOT_STICKY
             }
+            ACTION_PRIVACY -> { PrivacyMode.set(this, true); stopSelf(); return START_NOT_STICKY }
             ACTION_PAUSE -> { OverlayBus.actions.add(if (OverlayBus.paused) "resume" else "pause"); return START_STICKY }
             ACTION_SLEEP -> { OverlayBus.actions.add(if (OverlayBus.awake || OverlayBus.live) "sleep" else "wake"); return START_STICKY }
         }
-        if (!Settings.canDrawOverlays(this)) {
+        if (!Settings.canDrawOverlays(this) || PrivacyMode.on(this)) {
             stopSelf()
             return START_NOT_STICKY
         }
@@ -67,6 +69,7 @@ class OverlayService : Service() {
             .addAction(Notification.Action.Builder(null, "Pause / Resume", action(3, ACTION_PAUSE)).build())
             .addAction(Notification.Action.Builder(null, "Sleep / Wake", action(4, ACTION_SLEEP)).build())
             .addAction(Notification.Action.Builder(null, "Stop", action(1, ACTION_STOP)).build())
+            .addAction(Notification.Action.Builder(null, "Privacy mode", action(5, ACTION_PRIVACY)).build())
             .build()
         if (Build.VERSION.SDK_INT >= 34) {
             var type = ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
@@ -83,6 +86,7 @@ class OverlayService : Service() {
     override fun onDestroy() {
         instance = null
         running = false
+        OverlayBus.live = false; OverlayBus.awake = false; OverlayBus.standby = false
         Pointer.hide()
         runCatching { com.kjk.orbit.phone.DeviceControl(this).beepGuard(false) }
         super.onDestroy()
@@ -90,6 +94,7 @@ class OverlayService : Service() {
 
     companion object {
         const val ACTION_STOP = "com.kjk.orbit.overlay.STOP"
+        const val ACTION_PRIVACY = "com.kjk.orbit.overlay.PRIVACY"
         const val ACTION_PAUSE = "com.kjk.orbit.overlay.PAUSE"
         const val ACTION_SLEEP = "com.kjk.orbit.overlay.SLEEP"
         const val EXTRA_VOICE = "orbit_voice"

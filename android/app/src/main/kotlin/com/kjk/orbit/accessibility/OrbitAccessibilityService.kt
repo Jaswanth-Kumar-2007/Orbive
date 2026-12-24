@@ -10,6 +10,7 @@ import android.view.accessibility.AccessibilityEvent
 class OrbitAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() { super.onServiceConnected(); instance = this }
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (com.kjk.orbit.overlay.PrivacyMode.on(this)) return // privacy mode: ignore everything
         if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             AccessibilityModule.noteForeground((event.packageName ?: "").toString())
             return

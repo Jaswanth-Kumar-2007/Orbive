@@ -1,3 +1,4 @@
+import 'features/settings/privacy_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/language/language.dart';
@@ -128,6 +129,7 @@ class _OrbitAppState extends ConsumerState<OrbitApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    ref.read(privacyProvider); // loads the privacy-mode state before anything else starts working
     ref.read(remoteLinkProvider).start();
     // Must run from launch: this is what makes the assistant talk once a listed call is answered.
     ref.read(callAssistantProvider);

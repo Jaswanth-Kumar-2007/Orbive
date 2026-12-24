@@ -20,6 +20,7 @@ import android.telephony.TelephonyManager
 class CallStateReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != TelephonyManager.ACTION_PHONE_STATE_CHANGED) return
+        if (com.kjk.orbit.overlay.PrivacyMode.on(context)) return // privacy mode: do nothing on calls
         val state = intent.getStringExtra(TelephonyManager.EXTRA_STATE) ?: return
         val prefs = context.getSharedPreferences("calls", Context.MODE_PRIVATE)
         if (state == TelephonyManager.EXTRA_STATE_IDLE && prefs.getBoolean("ai_active", false)) {

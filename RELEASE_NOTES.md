@@ -1,8 +1,22 @@
+# Orbive v2.0.0
+
+**Download:** `Orbive.apk` (Android 10 or newer). Installs over earlier versions without losing data.
+
+- **New: Privacy mode.** One switch in Settings (also a "Privacy mode" button on the cursor notification) that stops everything Orbive does by itself: the cursor, the microphone and always-listening, notification reading, the AI call assistant, screen sharing, the website link and every background service. While it is on there is no cursor at all, commands are refused, and nothing runs in the background. Turning it off does not bring the cursor or always-listening back on its own.
+- **Closing the app from Recents no longer leaves things running unnoticed.** If you want Orbive fully quiet, turn on Privacy mode.
+- **The cursor no longer stays on screen** after you turn cursor mode off or quit the app, and the Stop tab goes away if the app closes mid-task.
+- **Headset mode for calls.** With a USB-C headset or adapter connected, the call assistant keeps your audio route as it is instead of forcing the loudspeaker.
+- **Approvals by voice and from the website.** When Orbive asks "Allow this action?", it now reads the question out and accepts a spoken or typed "yes" or "no" as well as the buttons. The website's live chat shows Approve and Deny while the phone is waiting (for the phone's own owner only).
+- **Full command list.** See [COMMANDS.md](COMMANDS.md).
+
+---
+
 # Orbive v1.0.2
 
 **Download:** `Orbive.apk` (Android 10 or newer). Installs over earlier 1.0 versions without losing data.
 
 - **"Move to" is understood better.** When speech recognition hears it as "moto" or similar, the cursor still moves. "Go to" works the same way, for example "go to search".
+- **The cursor no longer stays on screen.** Turning cursor mode off in Settings now removes it at once, even after you quit the app. The Stop tab is removed too if the app is closed in the middle of a task.
 - **Full command list.** See [COMMANDS.md](COMMANDS.md).
 
 ---

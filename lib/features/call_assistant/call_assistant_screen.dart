@@ -149,7 +149,7 @@ class _RouteSwitchState extends ConsumerState<_RouteSwitch> {
   @override
   Widget build(BuildContext context) => SwitchListTile(
         title: const Text('Speak on the call audio path'),
-        subtitle: const Text('The caller can only hear the assistant through this phone\'s microphone. If they cannot hear it, switch this and test again: phones differ.'),
+        subtitle: const Text('The caller can only hear the assistant through this phone\'s microphone. If they cannot hear it, switch this and test again: phones differ. With a headset or USB audio adapter plugged in, Orbive keeps the call on it instead of the loudspeaker, so a cable can carry the voice.'),
         value: _call ?? false,
         onChanged: (v) async {
           await ref.read(secureStoreProvider).write(voiceRouteKey, v ? 'call' : 'media');

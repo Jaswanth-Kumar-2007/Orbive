@@ -206,6 +206,38 @@ Say "search … in …", for example `search resume in Drive`. It works in YouTu
 
 Orbive never places orders or pays, and it does not read banking or payment screens.
 
+## Privacy mode and approvals
+
+| Do this | What happens |
+|---|---|
+| Tap the shield icon at the top of the Terminal, or switch on **Privacy mode** at the top of Settings | Stops the cursor, microphone, notification reading, call assistant, screen sharing, website link and background services. Commands are refused until you turn it off |
+| Tap **Privacy mode** on the cursor notification | The same, without opening the app |
+| Tap the shield again | Turns it off. The cursor and always-listening stay off until you switch them on yourself |
+| "yes", "ok", "continue", "send it", "approve" | Approves what Orbive is asking, including the "Allow this action?" box |
+| "no", "cancel", "don't send", "deny" | Refuses it |
+
+Orbive reads the question out loud. You can also tap Allow or Deny on the phone, or tap **Approve** or **Deny** in the website's Live chat (only the phone's own owner sees those buttons).
+
+## How to send a WhatsApp message
+
+1. Say or type: `send a message to Ravi in WhatsApp saying I am late` (or `message Ravi on WhatsApp: I am late`).
+2. Orbive opens WhatsApp, finds the chat and types the text. If two chats have the same name, say "second" to pick one.
+3. It reads out who and what, for example "Send to Ravi: I am late. Say continue to send, or cancel."
+4. Say **"continue"** (or "yes" or "send it") to send. Say "cancel" to stop. From the website, tap **Approve**.
+
+To only type the message and send it yourself, say `write a message to Ravi in WhatsApp saying I am late`. Orbive never sends anything without your yes.
+
+## How to search on YouTube
+
+| Say | What happens |
+|---|---|
+| `search Ilayaraja on YouTube` | Opens YouTube and shows the search results |
+| `open YouTube and search for lofi` | The same, in two steps |
+| `play Ilayaraja songs on YouTube` | Searches and plays the first result |
+| `open the first result`, `play the second video` | Picks a result by position |
+| `open shorts`, `next short` | Shorts and moving between them |
+| `skip ad`, `seek to the middle`, `jump to 50%` | Controls the playing video |
+
 ## 12. Anything else (AI)
 
 Speak naturally. The AI brain plans the steps and the phone carries them out. Questions and work that needs reading the screen use the full assistant. Examples:

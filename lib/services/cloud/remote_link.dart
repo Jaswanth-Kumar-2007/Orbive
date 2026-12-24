@@ -6,6 +6,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_providers.dart';
+import '../../core/privacy_flag.dart';
 import '../../core/security/secure_store.dart';
 import 'settings_sync.dart';
 
@@ -106,14 +107,27 @@ class RemoteLink {
     await FirebaseAuth.instance.signOut();
   }
 
+  /// Privacy mode was switched on or off: drop the website link, or bring it back.
+  Future<void> privacyChanged() => _refresh();
+
   Future<void> _refresh() async {
     final gen = ++_gen;
     _taken.removeAll(_queue.map((d) => d.id));
     _queue.clear();
     await _chat?.cancel();
     _chat = null;
+    await _answers?.cancel();
+    _answers = null;
+    _asking?.call();
+    _asking = null;
     _beat?.cancel();
     final u = FirebaseAuth.instance.currentUser;
+    if (PrivacyFlag.on) {
+      // Privacy mode: no listener, no heartbeat and no settings upload. The website shows this phone as offline.
+      settings.stop();
+      if (u != null) unawaited(_presence(u, enabled: false));
+      return _say('Privacy mode is on. The website link is off.');
+    }
     if (u == null || _blocked) {
       settings.stop();
       return _say(u == null ? 'Signed out' : 'An administrator blocked this account. Orbive still works on this phone without the website.');
@@ -138,8 +152,41 @@ class RemoteLink {
       },
       onError: (e) => _say('Website link error: ${e is FirebaseException ? e.code : e}'),
     );
+    // An approve / deny from the website. Only the phone's own signed-in owner can write status "answer" (the rules
+    // let an admin write "pending" only), so an admin can never approve something on someone else's phone.
+    _answers = _col(u.uid, id).where('status', isEqualTo: 'answer').snapshots().listen((snap) async {
+      for (final d in snap.docs) {
+        if (d.data()['role'] != 'user' || !_taken.add(d.id)) continue;
+        final t = '${d.data()['text'] ?? ''}'.toLowerCase().trim();
+        final at = d.data()['at'];
+        final fresh = at is! Timestamp || DateTime.now().difference(at.toDate()) < const Duration(minutes: 3);
+        if (fresh && VoiceConfirm.pending) VoiceConfirm.answer(t == 'yes' || t == 'approve');
+        try {
+          await d.reference.update({'status': 'done'});
+        } catch (_) {}
+      }
+    });
+    // Tell the website when the phone is waiting for a yes/no, so it can show Approve / Deny.
+    _asking?.call();
+    void ask() async {
+      final q = VoiceConfirm.asking.value;
+      try {
+        if (_askDoc != null) {
+          await _askDoc!.update({'status': 'done'});
+          _askDoc = null;
+        }
+        if (q != null) _askDoc = await _col(u.uid, id).add({'role': 'assistant', 'text': q, 'at': FieldValue.serverTimestamp(), 'status': 'approval'});
+      } catch (_) {}
+    }
+
+    VoiceConfirm.asking.addListener(ask);
+    _asking = () => VoiceConfirm.asking.removeListener(ask);
     _say('Listening for the website');
   }
+
+  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _answers;
+  DocumentReference<Map<String, dynamic>>? _askDoc;
+  void Function()? _asking;
 
   CollectionReference<Map<String, dynamic>> _col(String uid, String id) =>
       FirebaseFirestore.instance.collection('users').doc(uid).collection('remote').doc(id).collection('chat');
