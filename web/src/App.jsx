@@ -23,7 +23,11 @@ function Login() {
     try { await f(); } catch (e) {
       const c = e?.code ?? "";
       setErr(c.includes("popup-closed") || c.includes("cancelled") ? "" : c.includes("network") ? "No internet connection."
-        : c.includes("unauthorized-domain") ? "Add this site's domain in Firebase Authentication, Settings, Authorized domains." : failed);
+        : c.includes("unauthorized-domain") ? `Firebase blocks this address (${location.hostname}). Add exactly this host in Firebase Authentication, Settings, Authorized domains.`
+        : c.includes("popup-blocked") ? "Your browser blocked the Google window. Allow pop-ups for this site and try again."
+        : c.includes("operation-not-allowed") ? "Google sign-in is switched off. Turn on the Google provider in Firebase Authentication, Sign-in method."
+        : c.includes("api-key") || c.includes("invalid-api-key") ? "The Firebase web key in this deployment is wrong or missing."
+        : c ? `${failed} (${c})` : failed);
     } finally { setPass(""); setBusy(false); }
   }
   return (
