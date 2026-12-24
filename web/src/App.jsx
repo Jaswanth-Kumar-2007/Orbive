@@ -6,6 +6,7 @@ import { usePhones, useUsers } from "./data.js";
 import Chat from "./Chat.jsx";
 import Devices from "./Devices.jsx";
 import Overview from "./Overview.jsx";
+import Phones from "./Phones.jsx";
 import PhoneCard from "./Phone.jsx";
 import Skills from "./Skills.jsx";
 import Users, { UserDetail } from "./Users.jsx";
@@ -87,10 +88,11 @@ function AdminPanel({ user }) {
   const chosen = open && users?.find((u) => u.uid === open);
   const err = e1 || e2;
   return (
-    <Shell user={user} tab={tab} go={go} tabs={[["overview", "Overview"], ["users", "Users"], ["chat", "Live chat"], ["skills", "Skills"], ["devices", "Button maps"]]}>
+    <Shell user={user} tab={tab} go={go} tabs={[["overview", "Overview"], ["users", "Users"], ["phones", "Phones"], ["chat", "Live chat"], ["skills", "Skills"], ["devices", "Button maps"]]}>
       {err && <p className="err" role="alert">Some data could not be loaded: {err}</p>}
       {tab === "overview" && <Overview users={users} phones={phones} onOpen={openUser} go={go} />}
       {tab === "users" && (chosen ? <UserDetail me={user} user={chosen} back={() => setOpen("")} onChat={chat} /> : <Users users={users} onOpen={openUser} />)}
+      {tab === "phones" && <Phones phones={phones} users={users} onOpenUser={openUser} onChat={chat} />}
       {tab === "chat" && <Chat user={user} admin phones={phones} selected={phone} select={setPhone} />}
       {tab === "skills" && <><h2>Skills</h2><Skills /></>}
       {tab === "devices" && <Devices />}

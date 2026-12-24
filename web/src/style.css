@@ -70,3 +70,5 @@ nav{flex-direction:row;overflow-x:auto}
 .phonelist{flex-direction:row;overflow-x:auto;max-height:none}.phone{flex:0 0 200px}
 .chat{height:50vh}
 }
+
+.applist{max-height:320px;overflow-y:auto;margin-top:8px}

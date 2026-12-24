@@ -25,3 +25,11 @@ npm run dev
 - Admins can list and delete the device records that phones write under `users/{uid}/devices/{id}`. Notifications, screen text and keys are never stored.
 - Disable public sign-up: add your admin user under Authentication > Users and turn off "Allow users to sign up".
 - Deploy rules from `android-ai-assistant`: `firebase login` then `firebase deploy --only firestore:rules`.
+
+## Google sign-in in Microsoft Edge
+
+Edge can block the Google pop-up and third-party storage. The site first tries the pop-up, then signs in on the same tab. For the most reliable sign-in, serve it from your own address:
+
+1. In Google Cloud Console → APIs & Services → Credentials → the web client Firebase created, add `https://<your-site>/__/auth/handler` to **Authorized redirect URIs**.
+2. In Vercel, set `VITE_FIREBASE_AUTH_PROXY=1` and redeploy. `vercel.json` already forwards `/__/auth` to Firebase.
+3. Keep `<your-site>` in Firebase → Authentication → Settings → Authorized domains.

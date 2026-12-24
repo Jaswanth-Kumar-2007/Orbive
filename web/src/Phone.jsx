@@ -52,10 +52,11 @@ function Settings({ phone }) {
         {saved.confirmEveryTap && <small>Switch off on the phone</small>}
       </label>
       <div className="row">
-        <button disabled={!changed || busy || !phone.controllable} onClick={save}>{busy ? "Sending…" : "Send to phone"}</button>
+        <button disabled={!changed || busy || !phone.controllable} onClick={save}>{busy ? "Sending…" : "Apply on phone"}</button>
         {changed && <button className="ghost" onClick={() => setF(saved)}>Undo</button>}
-        <span className="muted">{waiting ? "Waiting for the phone to apply the change…" : !phone.controllable ? "Website control is off on this phone." : ""}</span>
+        <span className="muted">{waiting ? "Sent. Waiting for the phone to apply it (the phone must be on and online)…" : !phone.controllable ? "Locked: on the phone, open Orbive → Settings → Account & website and switch on “Control from website”." : !changed ? "Change a setting above, then press Apply." : ""}</span>
       </div>
+      <p className="muted small">These are the phone’s own language and voice settings. They change on the phone itself a few seconds after you press Apply.</p>
       {msg && <p className="err">{msg}</p>}
     </div>
   );

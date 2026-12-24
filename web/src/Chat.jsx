@@ -64,6 +64,8 @@ export default function Chat({ user, admin, phones, selected, select }) {
             <button disabled={!cur.controllable || !text.trim()}>Send</button>
           </form>
           {err && <p className="err">{err}</p>}
+          {!cur.controllable && <p className="err">Sending is locked. On this phone, open Orbive → Settings → Account &amp; website and switch on “Control from website”.</p>}
+          {cur.controllable && !cur.online && <p className="muted">This phone is offline. Your message waits and runs only if the phone comes back within 10 minutes.</p>}
           <div className="row spread">
             <p className="muted">Sending messages and posting still need a yes on the phone itself.</p>
             {cur.uid === user.uid && msgs.length > 0 && <button className="ghost" onClick={clear}>Clear chat</button>}
