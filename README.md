@@ -131,11 +131,18 @@ Other apps are handled through Accessibility by the full assistant. App updates 
 
 **Adding an app:** create `appmaps/<key>.json`, add the key to `_bundled` in `lib/services/appmap/app_map.dart`, and add its spoken name to `_appRules` in `lib/core/agent/local_commands.dart`. The AI brain picks it up automatically. Mark anything that sends or posts as `"risk": "high"` so it always asks. Do not add maps for banking or payment apps.
 
-## Phone models
+## Compatible Android versions and phones
 
-Orbive uses standard Android APIs, finds buttons by label, and stores positions as fractions of the screen, so it is not tied to one model. Behaviour that differs by maker is described in `device_profiles/`, and what works on a phone is remembered on that phone.
+| | |
+|---|---|
+| **Android version** | **Android 10 (API 29) or newer**, up to Android 16. Built for API 35. Android 9 and older are not supported. |
+| **Processor** | 64-bit ARM (almost every phone since 2017), 32-bit ARM and x86_64. One APK covers all three. |
+| **Size** | About 90 MB. |
+| **Brands with setup help** | Samsung (One UI), Xiaomi / Redmi / POCO (HyperOS, MIUI), Realme, vivo / iQOO (Funtouch OS, OriginOS), OnePlus, OPPO (ColorOS), Google Pixel, and other Android phones (Motorola, Nothing, ASUS, Sony, Nokia, HMD, Lenovo, Tecno, Infinix, itel). |
 
-Tested on a real device: **vivo V2437, Android 16**. The Samsung, Xiaomi, OnePlus, Oppo, Realme and stock Android profiles have **not** been tested on real phones.
+Orbive uses standard Android APIs, finds buttons by label, and stores positions as fractions of the screen, so it is not tied to one model. The **Phone check** screen in the app shows your phone's brand, Android version and what is still to switch on, with the steps for your maker (battery limits, auto-start, restricted settings). Behaviour that differs by maker is described in `device_profiles/`, and what works on a phone is remembered on that phone.
+
+**Tested on a real device: vivo V2437, Android 16.** The other brands above have setup guides but have **not** been tested on real phones, so some steps may differ on your model.
 
 ## AI call assistant
 
@@ -244,6 +251,14 @@ More detail is in `docs/`.
 | No spoken voice | Raise the media volume and check that the language's voice is installed |
 | Orbive stops in the background | Remove battery limits for Orbive |
 | "Add an AI provider key" | Add a key in the Providers tab; simple commands work without one |
+
+## If Play Protect blocks the install
+
+Orbive is installed from this page, not from Google Play, and it asks for powerful access on purpose (accessibility, notification access, call answering) because that is how it controls the phone for you. Play Protect warns about any app outside Play that asks for those. The APK is signed with the Orbive release key, so you can check it is the real one: SHA-256 `4F:AD:4B:F5:F0:B5:05:51:36:59:41:92:67:34:A2:3D:82:F6:56:2D:CD:B8:DD:3E:FE:6F:14:B4:05:34:20:CB`.
+
+1. When the warning appears, tap **More details**, then **Install anyway** (or **Scan app** first, then install).
+2. If Android says a setting is restricted when you turn on Accessibility or Notification access, open **Settings → Apps → Orbive → ⋮ (top right) → Allow restricted settings**, then try again.
+3. Only install the APK from this repository's Releases page.
 
 ## Star the repository
 

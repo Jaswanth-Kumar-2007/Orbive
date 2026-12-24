@@ -87,17 +87,9 @@ class SkillCloud {
 
   Future<List<CloudSkill>?> _fsCatalog() async {
     try {
-      // Every page, so a catalog of more than 100 skills is listed in full.
-      final docs = <dynamic>[];
-      String? token;
-      for (var page = 0; page < 20; page++) {
-        final r = await _dio.get<String>('$_fs?pageSize=100${token == null ? '' : '&pageToken=${Uri.encodeQueryComponent(token)}'}');
-        final j = jsonDecode(r.data ?? '{}') as Map;
-        docs.addAll((j['documents'] as List?) ?? const []);
-        token = j['nextPageToken'] as String?;
-        if (token == null || token.isEmpty) break;
-      }
-      if (docs.isEmpty) return null;
+      final r = await _dio.get<String>('$_fs?pageSize=100');
+      final docs = (jsonDecode(r.data ?? '{}') as Map)['documents'] as List?;
+      if (docs == null || docs.isEmpty) return null;
       final out = <CloudSkill>[];
       for (final d in docs) {
         final f = (d as Map)['fields'] as Map? ?? {};
