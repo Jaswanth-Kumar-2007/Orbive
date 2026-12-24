@@ -1,0 +1,236 @@
+{
+ "key": "instagram",
+ "label": "Instagram",
+ "aliases": [
+  "instagram",
+  "insta",
+  "ig"
+ ],
+ "packages": [
+  "com.instagram.android"
+ ],
+ "anchors": {
+  "home": {
+   "labels": [
+    "Home"
+   ]
+  },
+  "reels": {
+   "labels": [
+    "Reels"
+   ]
+  },
+  "profile": {
+   "labels": [
+    "Profile"
+   ]
+  },
+  "search_tab": {
+   "labels": [
+    "Search and explore",
+    "Search"
+   ]
+  },
+  "search_box": {
+   "labels": [
+    "Search",
+    "Search for"
+   ],
+   "avoid": [
+    "Search and explore"
+   ],
+   "fx": 0.5,
+   "fy": 0.1
+  },
+  "create": {
+   "labels": [
+    "Create",
+    "New post",
+    "Creation tab",
+    "Add"
+   ],
+   "fx": 0.5,
+   "fy": 0.95
+  },
+  "story": {
+   "labels": [
+    "Story",
+    "Add to story",
+    "Your story",
+    "Create story"
+   ]
+  },
+  "like": {
+   "labels": [
+    "Like"
+   ],
+   "avoid": [
+    "Unlike",
+    "Liked by"
+   ]
+  },
+  "comment": {
+   "labels": [
+    "Comment"
+   ]
+  },
+  "messages": {
+   "labels": [
+    "Messenger",
+    "Message",
+    "Direct"
+   ]
+  },
+  "share": {
+   "labels": [
+    "Share",
+    "Send"
+   ],
+   "avoid": [
+    "Share to"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Instagram",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search Instagram",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search_tab"
+    },
+    {
+     "op": "click",
+     "anchor": "search_box"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "start_story": {
+   "desc": "Open the story creator (stops there; posting always needs you)",
+   "args": [],
+   "risk": "medium",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "home",
+     "optional": true
+    },
+    {
+     "op": "click",
+     "anchor": "story"
+    }
+   ]
+  },
+  "reels": {
+   "desc": "Open Reels",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "reels"
+    }
+   ]
+  },
+  "home": {
+   "desc": "Open the feed",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "home"
+    }
+   ]
+  },
+  "profile": {
+   "desc": "Open your profile",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "profile"
+    }
+   ]
+  },
+  "like": {
+   "desc": "Like the post or reel in view",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "like"
+    }
+   ]
+  },
+  "next_reel": {
+   "desc": "Next reel",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "scroll",
+     "dir": "down"
+    }
+   ]
+  },
+  "messages": {
+   "desc": "Open messages",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "messages"
+    }
+   ]
+  }
+ }
+}

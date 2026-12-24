@@ -1,0 +1,50 @@
+{
+ "key": "classroom",
+ "label": "Google Classroom",
+ "aliases": [
+  "google classroom",
+  "class room"
+ ],
+ "packages": [
+  "com.google.android.apps.classroom"
+ ],
+ "anchors": {
+  "todo": {
+   "labels": [
+    "View to-do list",
+    "To-do"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Google Classroom",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "todo": {
+   "desc": "Your to-do list",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "todo",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "todo"
+    }
+   ]
+  }
+ }
+}

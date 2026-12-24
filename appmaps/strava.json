@@ -1,0 +1,142 @@
+{
+ "key": "strava",
+ "label": "Strava",
+ "aliases": [],
+ "packages": [
+  "com.strava"
+ ],
+ "anchors": {
+  "home": {
+   "labels": [
+    "Home"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "maps": {
+   "labels": [
+    "Maps"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "groups": {
+   "labels": [
+    "Groups"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "you": {
+   "labels": [
+    "You"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Strava",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "home": {
+   "desc": "Strava home",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "home",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "home"
+    }
+   ]
+  },
+  "maps": {
+   "desc": "Strava maps",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "maps",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "maps"
+    }
+   ]
+  },
+  "groups": {
+   "desc": "Groups",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "groups",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "groups"
+    }
+   ]
+  },
+  "you": {
+   "desc": "Your activities",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "you",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "you"
+    }
+   ]
+  }
+ }
+}

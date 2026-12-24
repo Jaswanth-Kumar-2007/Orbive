@@ -1,0 +1,270 @@
+{
+  "key": "whatsapp",
+  "label": "WhatsApp",
+  "aliases": [
+    "whatsapp",
+    "whats app"
+  ],
+  "packages": [
+    "com.whatsapp",
+    "com.whatsapp.w4b"
+  ],
+  "anchors": {
+    "search": {
+      "labels": [
+        "Search",
+        "Ask Meta AI or Search",
+        "Search…"
+      ],
+      "avoid": [
+        "Voice"
+      ],
+      "fx": 0.5,
+      "fy": 0.15
+    },
+    "message_input": {
+      "labels": [
+        "Message",
+        "Type a message"
+      ],
+      "avoid": [
+        "Voice message"
+      ]
+    },
+    "send": {
+      "labels": [
+        "Send"
+      ],
+      "avoid": [
+        "Send to"
+      ]
+    },
+    "chats": {
+      "labels": [
+        "Chats"
+      ]
+    },
+    "new_chat": {
+      "labels": [
+        "New chat"
+      ]
+    }
+  },
+  "actions": {
+    "open": {
+      "desc": "Open WhatsApp",
+      "args": [],
+      "risk": "low",
+      "steps": [
+        {
+          "op": "open"
+        }
+      ]
+    },
+    "open_chat": {
+      "desc": "Open the chat with a contact",
+      "args": [
+        "contact"
+      ],
+      "risk": "low",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "click",
+          "anchor": "chats",
+          "optional": true
+        },
+        {
+          "op": "click",
+          "anchor": "search"
+        },
+        {
+          "op": "type",
+          "arg": "contact"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        },
+        {
+          "op": "click_label",
+          "arg": "contact",
+          "top": 0.2,
+          "ask_ambiguous": true
+        }
+      ]
+    },
+    "draft_message": {
+      "desc": "Open a chat and type a message WITHOUT sending it",
+      "args": [
+        "contact",
+        "text"
+      ],
+      "risk": "medium",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "click",
+          "anchor": "chats",
+          "optional": true
+        },
+        {
+          "op": "click",
+          "anchor": "search"
+        },
+        {
+          "op": "type",
+          "arg": "contact"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        },
+        {
+          "op": "click_label",
+          "arg": "contact",
+          "top": 0.2,
+          "ask_ambiguous": true
+        },
+        {
+          "op": "click",
+          "anchor": "message_input"
+        },
+        {
+          "op": "type",
+          "arg": "text"
+        }
+      ]
+    },
+    "send_message": {
+      "desc": "Open a chat, type a message and SEND it",
+      "args": [
+        "contact",
+        "text"
+      ],
+      "risk": "high",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "click",
+          "anchor": "chats",
+          "optional": true
+        },
+        {
+          "op": "click",
+          "anchor": "search"
+        },
+        {
+          "op": "type",
+          "arg": "contact"
+        },
+        {
+          "op": "wait",
+          "ms": 1200
+        },
+        {
+          "op": "click_label",
+          "arg": "contact",
+          "top": 0.2,
+          "ask_ambiguous": true
+        },
+        {
+          "op": "click",
+          "anchor": "message_input"
+        },
+        {
+          "op": "type",
+          "arg": "text"
+        },
+        {
+          "op": "click",
+          "anchor": "send",
+          "allow": true
+        }
+      ]
+    },
+    "open_chat_pick": {
+      "desc": "Finish open_chat after two chats had the same name: pick the Nth match on the open search results",
+      "args": [
+        "contact"
+      ],
+      "risk": "low",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "click_label",
+          "arg": "contact",
+          "top": 0.2,
+          "ask_ambiguous": true
+        }
+      ]
+    },
+    "draft_message_pick": {
+      "desc": "Finish draft_message after two chats had the same name: pick the Nth match on the open search results",
+      "args": [
+        "contact",
+        "text"
+      ],
+      "risk": "medium",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "click_label",
+          "arg": "contact",
+          "top": 0.2,
+          "ask_ambiguous": true
+        },
+        {
+          "op": "click",
+          "anchor": "message_input"
+        },
+        {
+          "op": "type",
+          "arg": "text"
+        }
+      ]
+    },
+    "send_message_pick": {
+      "desc": "Finish send_message after two chats had the same name: pick the Nth match on the open search results",
+      "args": [
+        "contact",
+        "text"
+      ],
+      "risk": "high",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "click_label",
+          "arg": "contact",
+          "top": 0.2,
+          "ask_ambiguous": true
+        },
+        {
+          "op": "click",
+          "anchor": "message_input"
+        },
+        {
+          "op": "type",
+          "arg": "text"
+        },
+        {
+          "op": "click",
+          "anchor": "send",
+          "allow": true
+        }
+      ]
+    }
+  }
+}

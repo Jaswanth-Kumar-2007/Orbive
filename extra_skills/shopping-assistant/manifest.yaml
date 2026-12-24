@@ -1,0 +1,4 @@
+id: android.shopping-assistant
+category: shopping
+min_android: 29
+tier: optional

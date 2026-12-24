@@ -1,0 +1,238 @@
+{
+ "key": "zomato",
+ "label": "Zomato",
+ "aliases": [
+  "zomato",
+  "zo mato",
+  "so mato"
+ ],
+ "packages": [
+  "com.application.zomato"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search for restaurant, cuisine or a dish",
+    "Search for restaurant or dish",
+    "Search"
+   ],
+   "avoid": [
+    "Voice",
+    "Voice search"
+   ],
+   "fx": 0.5,
+   "fy": 0.12
+  },
+  "delivery": {
+   "labels": [
+    "Delivery"
+   ]
+  },
+  "dining": {
+   "labels": [
+    "Dining out",
+    "Dining"
+   ]
+  },
+  "cart": {
+   "labels": [
+    "Cart",
+    "View cart"
+   ],
+   "avoid": [
+    "Add to cart"
+   ]
+  },
+  "orders": {
+   "labels": [
+    "Order history",
+    "Orders",
+    "Your orders"
+   ]
+  },
+  "gold": {
+   "labels": [
+    "Gold"
+   ]
+  },
+  "profile": {
+   "labels": [
+    "Profile"
+   ]
+  },
+  "veg": {
+   "labels": [
+    "Veg",
+    "Pure Veg"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Zomato",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search restaurants or dishes",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "delivery": {
+   "desc": "Open Delivery",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "delivery"
+    }
+   ]
+  },
+  "dining": {
+   "desc": "Open Dining out",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "dining"
+    }
+   ]
+  },
+  "cart": {
+   "desc": "Open the cart (never places the order)",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "cart"
+    }
+   ]
+  },
+  "orders": {
+   "desc": "Open your past orders",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "orders"
+    }
+   ]
+  },
+  "open_result": {
+   "desc": "Search and open the first result (no ordering)",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  },
+  "select_result": {
+   "desc": "Search, then open the Nth result (1 = first). Never orders.",
+   "args": [
+    "query",
+    "index"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index_arg": "index",
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  }
+ }
+}

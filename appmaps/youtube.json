@@ -1,0 +1,326 @@
+{
+ "key": "youtube",
+ "label": "YouTube",
+ "aliases": [
+  "youtube",
+  "yt",
+  "you tube"
+ ],
+ "packages": [
+  "com.google.android.youtube"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search"
+   ],
+   "avoid": [
+    "Voice search",
+    "Search YouTube",
+    "Search with your voice"
+   ],
+   "fx": 0.94,
+   "fy": 0.07
+  },
+  "skip_ad": {
+   "labels": [
+    "Skip",
+    "Skip ads",
+    "Skip ad",
+    "Skip Ad",
+    "Skip ads, button",
+    "Skip video"
+   ],
+   "avoid": [
+    "Skip navigation",
+    "Skip to"
+   ],
+   "region": [
+    0.35,
+    0.03,
+    1.0,
+    0.85
+   ]
+  },
+  "video_player": {
+   "labels": [
+    "Video player",
+    "Video playback",
+    "Minimized player"
+   ],
+   "fx": 0.5,
+   "fy": 0.15,
+   "fallback": true
+  },
+  "home": {
+   "labels": [
+    "Home"
+   ]
+  },
+  "shorts": {
+   "labels": [
+    "Shorts"
+   ]
+  },
+  "subscriptions": {
+   "labels": [
+    "Subscriptions"
+   ]
+  },
+  "you": {
+   "labels": [
+    "You",
+    "Library"
+   ]
+  },
+  "history": {
+   "labels": [
+    "History"
+   ]
+  },
+  "close_player": {
+   "labels": [
+    "Minimize",
+    "Close",
+    "Collapse"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open YouTube",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search YouTube for something (results page)",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "search",
+     "max_back": 4
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "search_and_play": {
+   "desc": "Search YouTube and open the first real (non-ad) video",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "search",
+     "max_back": 4
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Install"
+     ],
+     "min_len": 12,
+     "top": 0.2
+    }
+   ]
+  },
+  "open_result": {
+   "desc": "Open the Nth real result on the current results page (skips ads)",
+   "args": [
+    "index"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "pick",
+     "index_arg": "index",
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Install"
+     ],
+     "min_len": 12,
+     "top": 0.2
+    }
+   ]
+  },
+  "skip_ad": {
+   "desc": "Skip the ad that is playing, if it can be skipped",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click_if",
+     "anchor": "skip_ad",
+     "timeout": 12000
+    },
+    {
+     "op": "ocr_click_if",
+     "text": "skip",
+     "region": [
+      0.45,
+      0.03,
+      1.0,
+      0.85
+     ],
+     "timeout": 6000,
+     "once": true
+    }
+   ]
+  },
+  "seek": {
+   "desc": "Move the video timeline to a fraction of its length (0.5 = middle)",
+   "args": [
+    "fraction"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click_if",
+     "anchor": "video_player",
+     "timeout": 1500,
+     "wait": 600
+    },
+    {
+     "op": "seek",
+     "arg": "fraction"
+    }
+   ]
+  },
+  "next_video": {
+   "desc": "Go back to the results and open another real video",
+   "args": [
+    "index"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "back"
+    },
+    {
+     "op": "pick",
+     "index_arg": "index",
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Install"
+     ],
+     "min_len": 12,
+     "top": 0.2
+    }
+   ]
+  },
+  "history": {
+   "desc": "Open the watch history",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "you"
+    },
+    {
+     "op": "click",
+     "anchor": "history"
+    }
+   ]
+  },
+  "home": {
+   "desc": "Go to the YouTube home feed",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "home"
+    }
+   ]
+  },
+  "shorts": {
+   "desc": "Open Shorts",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "shorts"
+    }
+   ]
+  },
+  "subscriptions": {
+   "desc": "Open Subscriptions",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "subscriptions"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "key": "camera",
+ "label": "Camera",
+ "aliases": [
+  "camera"
+ ],
+ "packages": [
+  "com.android.camera",
+  "com.android.camera2",
+  "com.google.android.GoogleCamera",
+  "com.vivo.camera",
+  "com.sec.android.app.camera",
+  "com.oplus.camera",
+  "com.oneplus.camera",
+  "com.motorola.camera3",
+  "com.nothing.camera"
+ ],
+ "anchors": {
+  "shutter": {
+   "labels": [
+    "Take photo",
+    "Shutter",
+    "Camera shutter",
+    "Capture"
+   ],
+   "fx": 0.5,
+   "fy": 0.87,
+   "fallback": true,
+   "avoid": [
+    "Mode",
+    "preview",
+    "Zoom"
+   ]
+  },
+  "flip": {
+   "labels": [
+    "SwitchFront",
+    "SwitchRear",
+    "Switch camera",
+    "Flip camera",
+    "Switch to front camera",
+    "Switch to rear camera"
+   ],
+   "avoid": [
+    "preview"
+   ],
+   "fx": 0.884,
+   "fy": 0.854,
+   "fallback": true
+  },
+  "gallery": {
+   "labels": [
+    "View photos or videos",
+    "Gallery",
+    "Last photo",
+    "Album"
+   ],
+   "avoid": [
+    "Mode"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open the camera",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "take_photo": {
+   "desc": "Take a photo with the rear camera",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "wait",
+     "ms": 1200
+    },
+    {
+     "op": "click",
+     "anchor": "shutter",
+     "wait": 1500
+    }
+   ]
+  },
+  "selfie": {
+   "desc": "Switch to the front camera and take a selfie",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "wait",
+     "ms": 1000
+    },
+    {
+     "op": "click",
+     "anchor": "flip",
+     "wait": 1200
+    },
+    {
+     "op": "click",
+     "anchor": "shutter",
+     "wait": 1500
+    }
+   ]
+  },
+  "open_last_photo": {
+   "desc": "Open the photo that was just taken",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "gallery",
+     "wait": 1500
+    }
+   ]
+  }
+ }
+}

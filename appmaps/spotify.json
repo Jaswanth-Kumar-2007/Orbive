@@ -1,0 +1,367 @@
+{
+ "key": "spotify",
+ "label": "Spotify",
+ "aliases": [
+  "spotify"
+ ],
+ "packages": [
+  "com.spotify.music"
+ ],
+ "anchors": {
+  "tab_search": {
+   "labels": [
+    "Search"
+   ],
+   "avoid": [
+    "Search in",
+    "Search for"
+   ],
+   "fx": 0.37,
+   "fy": 0.95
+  },
+  "search_field": {
+   "labels": [
+    "What do you want to play?",
+    "What do you want to listen to?",
+    "Search"
+   ],
+   "fx": 0.5,
+   "fy": 0.12,
+   "avoid": [
+    "Play",
+    "Pause",
+    "Next",
+    "Previous",
+    "Shuffle",
+    "Library"
+   ]
+  },
+  "play": {
+   "labels": [
+    "Play",
+    "Shuffle play"
+   ],
+   "avoid": [
+    "Play on",
+    "Playlist",
+    "Play queue"
+   ]
+  },
+  "pause": {
+   "labels": [
+    "Pause"
+   ]
+  },
+  "next": {
+   "labels": [
+    "Next",
+    "Skip to next"
+   ]
+  },
+  "previous": {
+   "labels": [
+    "Previous",
+    "Skip to previous"
+   ]
+  },
+  "home": {
+   "labels": [
+    "Home"
+   ]
+  },
+  "library": {
+   "labels": [
+    "Your Library",
+    "Library"
+   ]
+  },
+  "like": {
+   "labels": [
+    "Add to Liked Songs",
+    "Like",
+    "Liked"
+   ],
+   "avoid": [
+    "Unlike"
+   ]
+  },
+  "shuffle": {
+   "labels": [
+    "Shuffle",
+    "Enable shuffle"
+   ]
+  },
+  "repeat": {
+   "labels": [
+    "Repeat",
+    "Enable repeat"
+   ]
+  },
+  "tab_home": {
+   "labels": [
+    "Home"
+   ]
+  },
+  "tab_library": {
+   "labels": [
+    "Your Library",
+    "Library"
+   ]
+  },
+  "mini_player": {
+   "labels": [
+    "Now playing",
+    "Now Playing"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Spotify",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search Spotify",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "tab_search"
+    },
+    {
+     "op": "click",
+     "anchor": "search_field"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "play": {
+   "desc": "Search Spotify and play the best match",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "tab_search"
+    },
+    {
+     "op": "click",
+     "anchor": "search_field"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad"
+     ],
+     "min_len": 4,
+     "top": 0.2
+    },
+    {
+     "op": "click_if",
+     "anchor": "play",
+     "timeout": 3000
+    }
+   ]
+  },
+  "pause": {
+   "desc": "Pause playback",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "pause"
+    }
+   ]
+  },
+  "next": {
+   "desc": "Next track",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "next"
+    }
+   ]
+  },
+  "previous": {
+   "desc": "Previous track",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "previous"
+    }
+   ]
+  },
+  "home": {
+   "desc": "Open Spotify Home",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "tab_home"
+    }
+   ]
+  },
+  "library": {
+   "desc": "Open Your Library",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "tab_library"
+    }
+   ]
+  },
+  "like": {
+   "desc": "Like the current song",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "like"
+    }
+   ]
+  },
+  "shuffle": {
+   "desc": "Toggle shuffle",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "shuffle"
+    }
+   ]
+  },
+  "repeat": {
+   "desc": "Toggle repeat",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "repeat"
+    }
+   ]
+  },
+  "resume": {
+   "desc": "Resume playback",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "play"
+    }
+   ]
+  },
+  "open_playlist": {
+   "desc": "Search a playlist/artist and open the best match",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "tab_search"
+    },
+    {
+     "op": "click",
+     "anchor": "search_field"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  }
+ }
+}

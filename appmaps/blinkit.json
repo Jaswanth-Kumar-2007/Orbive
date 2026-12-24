@@ -1,0 +1,202 @@
+{
+ "key": "blinkit",
+ "label": "Blinkit",
+ "aliases": [
+  "blinkit",
+  "blink it",
+  "grofers"
+ ],
+ "packages": [
+  "com.grofers.customerapp"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search",
+    "Search for",
+    "Search \"",
+    "Search for atta"
+   ],
+   "avoid": [
+    "Voice"
+   ],
+   "fx": 0.5,
+   "fy": 0.1
+  },
+  "cart": {
+   "labels": [
+    "Cart",
+    "My Cart",
+    "View cart"
+   ],
+   "avoid": [
+    "Add to cart"
+   ]
+  },
+  "categories": {
+   "labels": [
+    "Categories"
+   ]
+  },
+  "orders": {
+   "labels": [
+    "Orders",
+    "Order again"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Blinkit",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search for a product",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "cart": {
+   "desc": "Open the cart (never places the order)",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "cart"
+    }
+   ]
+  },
+  "categories": {
+   "desc": "Open Categories",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "categories"
+    }
+   ]
+  },
+  "orders": {
+   "desc": "Open past orders",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "orders"
+    }
+   ]
+  },
+  "open_result": {
+   "desc": "Search and open the first product (no ordering)",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  },
+  "select_result": {
+   "desc": "Search, then open the Nth result (1 = first)",
+   "args": [
+    "query",
+    "index"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index_arg": "index",
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  }
+ }
+}

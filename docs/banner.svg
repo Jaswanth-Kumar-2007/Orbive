@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Orbive. Talk to your Android phone and it does the work.">
+  <defs>
+    <radialGradient id="orb" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff"/><stop offset="0.45" stop-color="#b9bcc4"/><stop offset="1" stop-color="#1b1c20"/></radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17181b"/><stop offset="1" stop-color="#000"/></linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <circle cx="122" cy="112" r="44" fill="url(#orb)"/>
+  <ellipse cx="122" cy="112" rx="72" ry="20" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="2" transform="rotate(-20 122 112)"/>
+  <g font-family="Segoe UI, Arial, Helvetica, sans-serif">
+    <text x="68" y="236" font-size="68" font-weight="700" fill="#fff" letter-spacing="3">Orbive</text>
+    <text x="70" y="280" font-size="25" fill="#c9cbd1">Talk to your Android phone and it does the work.</text>
+    <text x="70" y="314" font-size="19" fill="#8b8e96">English · తెలుగు · हिंदी</text>
+  </g>
+  <g transform="translate(860 34)">
+    <rect width="210" height="292" rx="30" fill="#0b0b0d" stroke="#fff" stroke-opacity="0.35" stroke-width="3"/>
+    <g stroke="#fff" stroke-opacity="0.16"><path d="M14 62H196M14 108H196M14 154H196M14 200H196M59.500 24V236M105 24V236M150.500 24V236"/></g>
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8b8e96" text-anchor="middle"><text x="37" y="48">1</text><text x="82" y="48">2</text><text x="128" y="48">3</text><text x="173" y="48">4</text><text x="37" y="90">5</text><text x="82" y="90">6</text><text x="128" y="90">7</text><text x="173" y="90">8</text></g>
+    <path d="M118 118l0 52 13-12 9 21 10-4-9-21 18-1z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="14" y="246" width="182" height="32" rx="16" fill="#fff"/>
+    <text x="105" y="267" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#000" text-anchor="middle">“open YouTube”</text>
+  </g>
+</svg>

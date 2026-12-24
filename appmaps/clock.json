@@ -1,0 +1,151 @@
+{
+ "key": "clock",
+ "label": "Clock",
+ "aliases": [
+  "alarm clock"
+ ],
+ "packages": [
+  "com.android.deskclock",
+  "com.google.android.deskclock",
+  "com.sec.android.app.clockpackage",
+  "com.coloros.alarmclock",
+  "com.oneplus.deskclock"
+ ],
+ "anchors": {
+  "alarm": {
+   "labels": [
+    "Alarm",
+    "Alarms"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "world_clock": {
+   "labels": [
+    "World Clock",
+    "Clock"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "stopwatch": {
+   "labels": [
+    "Stopwatch"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "timer": {
+   "labels": [
+    "Timer",
+    "Timers"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Clock",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "alarms": {
+   "desc": "Alarm list",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "alarm",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "alarm"
+    }
+   ]
+  },
+  "world_clock": {
+   "desc": "World clock",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "world_clock",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "world_clock"
+    }
+   ]
+  },
+  "stopwatch": {
+   "desc": "Stopwatch page (does not start it)",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "stopwatch",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "stopwatch"
+    }
+   ]
+  },
+  "timer": {
+   "desc": "Timer page (does not start it)",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "timer",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "timer"
+    }
+   ]
+  }
+ }
+}

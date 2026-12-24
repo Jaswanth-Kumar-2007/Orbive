@@ -1,0 +1,394 @@
+[
+  {
+    "name": "app-albums",
+    "version": "1.0.0",
+    "description": "Albums (vivo gallery): Search the gallery, albums.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-amazon",
+    "version": "1.0.0",
+    "description": "Amazon: Search, compare, cart and orders. Never buys.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-blinkit",
+    "version": "1.0.0",
+    "description": "Blinkit: Search groceries, categories, cart. Never orders.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-camera",
+    "version": "1.0.0",
+    "description": "Camera: Open the camera, take a photo or selfie, open the last photo.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-chatgpt",
+    "version": "1.0.0",
+    "description": "ChatGPT: Ask a question in the ChatGPT app or start a new chat.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-chrome",
+    "version": "1.0.0",
+    "description": "Chrome: Search the web, new tabs, read pages.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-discord",
+    "version": "1.0.0",
+    "description": "Discord: Search, DMs and notifications.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-flipkart",
+    "version": "1.0.0",
+    "description": "Flipkart: Search, compare, cart and orders. Never buys.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-github",
+    "version": "1.0.0",
+    "description": "GitHub: Search repos, notifications, profile, explore.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-gmail",
+    "version": "1.0.0",
+    "description": "Gmail: Open the inbox, search mail, summarise and draft. Sending and deleting are the user's.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-instagram",
+    "version": "1.0.0",
+    "description": "Instagram: Search, reels, messages, profile and story editing. Publishing is always the user's tap.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-linkedin",
+    "version": "1.0.0",
+    "description": "LinkedIn: Search, network, jobs, messages.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-messages",
+    "version": "1.0.0",
+    "description": "Google Messages: SMS and RCS chats: draft and, with confirmation, send.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-phone",
+    "version": "1.0.0",
+    "description": "Phone (dialer): Dialer tabs, contact search, keypad.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-photos",
+    "version": "1.0.0",
+    "description": "Google Photos: Search photos, albums.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-playstore",
+    "version": "1.0.0",
+    "description": "Play Store: Search apps and games, open an app's page.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-spotify",
+    "version": "1.0.0",
+    "description": "Spotify: Search and play music, control playback, library.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-swiggy",
+    "version": "1.0.0",
+    "description": "Swiggy: Browse food, Instamart, Dineout, cart and orders. Never orders.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-whatsapp",
+    "version": "1.0.0",
+    "description": "WhatsApp: Open chats, draft and (with confirmation) send messages.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-x",
+    "version": "1.0.0",
+    "description": "X: Search, home, notifications, messages.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-youtube",
+    "version": "1.0.0",
+    "description": "YouTube: Search and play, Shorts, seek, history. Ads are skipped only when asked.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "app-zomato",
+    "version": "1.0.0",
+    "description": "Zomato: Delivery, dining, search, cart. Never orders.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "call-assistant-scripts",
+    "version": "1.0.0",
+    "description": "Prepare what the AI call assistant should say for a given number and language, and review the call summary afterwards.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "chrome-research",
+    "version": "1.0.0",
+    "description": "Search the web, open pages in Chrome, read and summarise them, and compare sources.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "cursor-navigation",
+    "version": "1.0.0",
+    "description": "Use the on-screen pointer like a mouse: put it at a named spot, nudge it, tap where it is, long press, scroll under it.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "maps-and-travel",
+    "version": "1.0.0",
+    "description": "Search places and get directions in Google Maps through official map links.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "phone-setup-doctor",
+    "version": "1.0.0",
+    "description": "Explain why Orbive stops working on a given phone (battery, autostart, accessibility switched off after update) and walk the user through the maker's own settings.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "shopping-assistant",
+    "version": "1.0.0",
+    "description": "Search Amazon, Flipkart, Myntra and food apps, compare, and fill carts up to the point of payment. Never orders or pays.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "study-and-learning",
+    "version": "1.0.0",
+    "description": "Open Classroom, Coursera or Udemy, find the next lesson, set study reminders and summarise notes.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "optional"
+  },
+  {
+    "name": "accessibility-control",
+    "version": "1.0.0",
+    "description": "Type, tap, scroll and press keys in other apps via the Accessibility service.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "app-control",
+    "version": "1.0.0",
+    "description": "Run ready-made, verified actions in popular apps (YouTube, Chrome, WhatsApp, Camera, Instagram, Spotify, Gmail, Play Store, LinkedIn, GitHub, Swiggy, Blinkit, Phone and Contacts, Messages) from a stored map of where their buttons are, so nothing has to be read off the screen by the AI.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "browser",
+    "version": "1.0.0",
+    "description": "Open websites and search the web, YouTube or Maps.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "calendar",
+    "version": "1.0.0",
+    "description": "Create calendar events (opens the calendar pre-filled).",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "calendar-manager",
+    "version": "1.0.0",
+    "description": "Read, search, create, change and delete calendar events on this phone.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "communication",
+    "version": "1.0.0",
+    "description": "Prepare calls and WhatsApp messages; the user completes them.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "device-reflex",
+    "version": "1.0.0",
+    "description": "Instant, AI-free phone control: volume, answer or decline calls, swipe away pop-over notifications, scroll, select by position (first, last, rightmost, below something), and Quick Settings switches such as Bluetooth and Wi-Fi.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "device-settings",
+    "version": "1.0.0",
+    "description": "Open Android settings screens and read device status.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "files",
+    "version": "1.0.0",
+    "description": "Browse, search, read and organise files in the one folder the user shared.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "food-delivery",
+    "version": "1.0.0",
+    "description": "Zomato, Swiggy and Blinkit: search restaurants, dishes and groceries, open the Nth result, and open the cart or past orders. It never places an order or pays.",
+    "author": "built-in",
+    "manifest": false,
+    "tier": "required"
+  },
+  {
+    "name": "gmail",
+    "version": "2.0.0",
+    "description": "Summarize and find Gmail mail by opening the Gmail app and reading the screen (no sign-in or API); drafts replies in the app and sends only after you confirm.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "live-screen",
+    "version": "1.2.0",
+    "description": "See and operate what is on the phone screen: numbered on-screen elements, screenshots from a user-approved Live session, a visible pointer, taps, drags and video seeking.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "media-control",
+    "version": "1.1.0",
+    "description": "Play music in Spotify and other apps by operating the app on screen, control playback keys and open Maps searches.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "memory",
+    "version": "1.0.0",
+    "description": "Remember short facts the user asks you to keep.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "notification-management",
+    "version": "1.0.0",
+    "description": "Read, summarise and dismiss recent notifications (needs Notification access).",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "phone-control",
+    "version": "1.0.0",
+    "description": "Find and open installed Android apps.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "privacy-guard",
+    "version": "1.0.0",
+    "description": "How Orbive keeps payment and personal data away from the AI: placeholders, protected screens, and what to say when a step needs the user.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "reminders",
+    "version": "1.0.0",
+    "description": "Reminders and scheduled actions.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "research",
+    "version": "1.0.0",
+    "description": "Research the web: search, read pages, compare sources and cite them.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  },
+  {
+    "name": "summaries",
+    "version": "1.0.0",
+    "description": "Summarise the user's recent messages or mail on request.",
+    "author": "built-in",
+    "manifest": true,
+    "tier": "required"
+  }
+]

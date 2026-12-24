@@ -1,0 +1,142 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everything is denied unless a rule below allows it.
+
+    // An account an admin has blocked loses all access except reading its own account document.
+    function notBlocked() {
+      return !exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('blocked', false) != true;
+    }
+    function active(uid) { return request.auth != null && request.auth.uid == uid && notBlocked(); }
+
+    // The FIRST admin is made by hand in the Firebase console (users/<uid>.role = 'admin', or a document
+    // admins/<uid>). Admins can then give or remove the role for other people.
+    function isAdmin() {
+      return request.auth != null && notBlocked()
+        && (exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') == 'admin');
+    }
+
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // The public skill catalog: plain text anyone can read; only admins can change it.
+    match /cloud_skills/{name} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && name.matches('[a-z0-9][a-z0-9-]{1,48}')
+        && request.resource.data.keys().hasOnly(['name', 'version', 'description', 'author', 'tier', 'body', 'manifest'])
+        && request.resource.data.name == name
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 60000
+        && request.resource.data.manifest is string
+        && request.resource.data.manifest.size() <= 4000;
+      allow delete: if isAdmin();
+    }
+
+    // Learned button positions of each of the user's phones (no screen text, nothing private).
+    match /users/{uid}/devices/{deviceId} {
+      function isOwner() { return active(uid); }
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner()
+        && deviceId.matches('[a-f0-9]{8,32}')
+        && request.resource.data.keys().hasOnly(['model', 'android', 'screen', 'maps', 'appCount', 'updatedAt'])
+        && request.resource.data.maps is string
+        && request.resource.data.maps.size() <= 400000
+        && request.resource.data.model is string && request.resource.data.model.size() <= 60
+        && request.resource.data.updatedAt == request.time;
+    }
+
+
+    // Live chat between the website and the user's own phone. Only the signed-in owner can read or write.
+    // The phone listens for status == 'pending' messages from the website, runs them through its normal
+    // command path (on-phone confirmations still apply) and writes the reply back.
+    match /users/{uid}/remote/{deviceId} {
+      allow read, delete: if active(uid);
+      allow create, update: if active(uid)
+        && deviceId.matches('[a-f0-9]{8,32}')
+        && request.resource.data.keys().hasOnly(['name', 'lastSeen', 'enabled', 'model', 'email']);
+      match /chat/{msgId} {
+        // An admin can read the conversation and send commands to any phone whose owner switched on
+        // "Control from website" (the phone ignores everything while that switch is off).
+        allow read: if isAdmin();
+        allow create: if isAdmin()
+          && request.resource.data.keys().hasOnly(['role', 'text', 'at', 'status'])
+          && request.resource.data.role == 'user'
+          && request.resource.data.status == 'pending'
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 6000;
+        allow read, delete: if active(uid);
+        allow create, update: if active(uid)
+          && request.resource.data.keys().hasOnly(['role', 'text', 'at', 'status'])
+          && request.resource.data.role in ['user', 'assistant', 'system']
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 6000;
+      }
+    }
+
+    // The phone's Orbive settings and permission states (never keys, memories or call numbers).
+    // 'wanted' is a change asked for on the website: the phone checks it, applies it and removes it.
+    match /users/{uid}/settings/{deviceId} {
+      function wantedOk(w) {
+        return w.keys().hasOnly(['language', 'speakReplies', 'speechRate', 'confirmEveryTap', 'at'])
+          && w.at == request.time
+          && w.get('language', 'en') in ['auto', 'en', 'te', 'hi']
+          && w.get('speakReplies', false) is bool
+          && w.get('speechRate', 0.5) is number && w.get('speechRate', 0.5) >= 0.2 && w.get('speechRate', 0.5) <= 1.0
+          // Asking before every tap can be switched on from the website, never off.
+          && w.get('confirmEveryTap', true) == true;
+      }
+      allow read, delete: if active(uid) || isAdmin();
+      allow create, update: if active(uid)
+        && deviceId.matches('[a-f0-9]{8,32}')
+        && request.resource.data.keys().hasOnly(['prefs', 'status', 'updatedAt', 'wanted'])
+        && request.resource.data.prefs is map && request.resource.data.prefs.size() <= 12
+        && request.resource.data.status is map && request.resource.data.status.size() <= 12;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['wanted'])
+        && wantedOk(request.resource.data.wanted);
+    }
+
+    // The account document. A user keeps their own name and last use here but can never touch 'role' or
+    // 'blocked'. An admin can change exactly those two, for anyone but themselves (so nobody locks themselves out).
+    match /users/{uid} {
+      function ownEmail() { return request.resource.data.get('email', '') == request.auth.token.get('email', ''); }
+      function small() { return request.resource.data.get('name', '').size() <= 200; }
+      function accessOk() {
+        return request.auth.uid != uid
+          && request.resource.data.role in ['admin', 'user']
+          && request.resource.data.blocked is bool
+          && request.resource.data.accessBy == request.auth.uid
+          && request.resource.data.accessAt == request.time;
+      }
+      allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+      allow create: if (active(uid) && ownEmail() && small()
+          && request.resource.data.keys().hasOnly(['email', 'name', 'createdAt', 'lastSeen']))
+        || (isAdmin() && accessOk()
+          && request.resource.data.keys().hasOnly(['role', 'blocked', 'accessBy', 'accessAt']));
+      allow update: if (active(uid) && ownEmail() && small()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email', 'name', 'lastSeen']))
+        || (isAdmin() && accessOk()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'blocked', 'accessBy', 'accessAt']));
+      allow delete: if false;
+    }
+
+    // Admin: list every linked phone.
+    match /{path=**}/remote/{deviceId} {
+      allow read, delete: if isAdmin();
+    }
+    match /{path=**}/settings/{deviceId} {
+      allow read: if isAdmin();
+    }
+
+    // Admin panel: list and remove device records across all users.
+    match /{path=**}/devices/{deviceId} {
+      allow read, delete: if isAdmin();
+    }
+  }
+}

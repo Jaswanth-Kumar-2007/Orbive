@@ -1,0 +1,86 @@
+{
+ "key": "chatgpt",
+ "label": "ChatGPT",
+ "aliases": [
+  "chatgpt",
+  "chat gpt"
+ ],
+ "packages": [
+  "com.openai.chatgpt"
+ ],
+ "verified_on_vivo": [
+  "message_input"
+ ],
+ "anchors": {
+  "message_input": {
+   "labels": [
+    "Ask anything",
+    "Message ChatGPT",
+    "Message"
+   ],
+   "fx": 0.55,
+   "fy": 0.9
+  },
+  "new_chat": {
+   "labels": [
+    "New chat"
+   ]
+  },
+  "sidebar": {
+   "labels": [
+    "Open sidebar",
+    "Sidebar",
+    "Menu"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open ChatGPT",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "ask": {
+   "desc": "Type a question into ChatGPT and send it",
+   "args": [
+    "query"
+   ],
+   "risk": "medium",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "message_input"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "new_chat": {
+   "desc": "Start a new chat",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "new_chat"
+    }
+   ]
+  }
+ }
+}

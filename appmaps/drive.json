@@ -1,0 +1,186 @@
+{
+ "key": "drive",
+ "label": "Google Drive",
+ "aliases": [
+  "google drive"
+ ],
+ "packages": [
+  "com.google.android.apps.docs"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search in Drive"
+   ],
+   "avoid": [
+    "Voice"
+   ],
+   "region": [
+    0,
+    0,
+    1,
+    0.13
+   ]
+  },
+  "home": {
+   "labels": [
+    "Home"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "starred": {
+   "labels": [
+    "Starred"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "shared": {
+   "labels": [
+    "Shared"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "files": {
+   "labels": [
+    "Files"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Google Drive",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search files in Drive",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "search",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "home": {
+   "desc": "Drive home",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "home",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "home"
+    }
+   ]
+  },
+  "starred": {
+   "desc": "Starred files",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "starred",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "starred"
+    }
+   ]
+  },
+  "shared": {
+   "desc": "Files shared with you",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "shared",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "shared"
+    }
+   ]
+  },
+  "files": {
+   "desc": "All your files",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "files",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "files"
+    }
+   ]
+  }
+ }
+}

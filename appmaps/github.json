@@ -1,0 +1,236 @@
+{
+ "key": "github",
+ "label": "GitHub",
+ "aliases": [
+  "github",
+  "git hub"
+ ],
+ "packages": [
+  "com.github.android"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search"
+   ],
+   "avoid": [
+    "Voice"
+   ],
+   "fx": 0.9,
+   "fy": 0.07
+  },
+  "home": {
+   "labels": [
+    "Home"
+   ]
+  },
+  "notifications": {
+   "labels": [
+    "Notifications",
+    "Inbox"
+   ]
+  },
+  "explore": {
+   "labels": [
+    "Explore"
+   ]
+  },
+  "profile": {
+   "labels": [
+    "Profile",
+    "You"
+   ]
+  },
+  "search_field": {
+   "labels": [
+    "Search",
+    "Search GitHub"
+   ],
+   "fx": 0.5,
+   "fy": 0.07
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open GitHub",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search GitHub",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "click",
+     "anchor": "search_field",
+     "optional": true
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "notifications": {
+   "desc": "Open notifications",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "notifications"
+    }
+   ]
+  },
+  "home": {
+   "desc": "Open Home",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "home"
+    }
+   ]
+  },
+  "profile": {
+   "desc": "Open your profile",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "profile"
+    }
+   ]
+  },
+  "explore": {
+   "desc": "Open Explore",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "explore"
+    }
+   ]
+  },
+  "open_result": {
+   "desc": "Search and open the first result",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "click",
+     "anchor": "search_field",
+     "optional": true
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  },
+  "select_result": {
+   "desc": "Search, then open the Nth result (1 = first)",
+   "args": [
+    "query",
+    "index"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "click",
+     "anchor": "search_field",
+     "optional": true
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index_arg": "index",
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  }
+ }
+}

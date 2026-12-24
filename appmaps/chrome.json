@@ -1,0 +1,113 @@
+{
+ "key": "chrome",
+ "label": "Chrome",
+ "aliases": [
+  "chrome",
+  "google chrome",
+  "browser"
+ ],
+ "packages": [
+  "com.android.chrome"
+ ],
+ "anchors": {
+  "address_bar": {
+   "labels": [
+    "Search or type web address",
+    "Search or type URL",
+    "Address bar",
+    "url bar",
+    "Open the home page"
+   ],
+   "fx": 0.45,
+   "fy": 0.1,
+   "fallback": true
+  },
+  "tabs": {
+   "labels": [
+    "Switch or close tabs",
+    "Tab switcher",
+    "tabs",
+    "See tabs"
+   ]
+  },
+  "menu": {
+   "labels": [
+    "More options",
+    "Customize and control Google Chrome"
+   ],
+   "fx": 0.95,
+   "fy": 0.1
+  },
+  "new_tab": {
+   "labels": [
+    "New tab"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Chrome",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search_web": {
+   "desc": "Search the web in Chrome",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "address_bar"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "new_tab": {
+   "desc": "Open a new tab",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "menu"
+    },
+    {
+     "op": "click",
+     "anchor": "new_tab"
+    }
+   ]
+  },
+  "read_page": {
+   "desc": "Read the visible text of the current page",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "read"
+    }
+   ]
+  }
+ }
+}

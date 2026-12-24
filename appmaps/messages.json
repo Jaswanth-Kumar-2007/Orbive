@@ -1,0 +1,215 @@
+{
+ "key": "messages",
+ "label": "Messages",
+ "aliases": [
+  "messages",
+  "sms",
+  "text messages",
+  "google messages",
+  "message app"
+ ],
+ "packages": [
+  "com.google.android.apps.messaging",
+  "com.samsung.android.messaging"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search conversations",
+    "Search"
+   ],
+   "avoid": [
+    "Voice"
+   ],
+   "fx": 0.5,
+   "fy": 0.1
+  },
+  "start_chat": {
+   "labels": [
+    "Start chat",
+    "Start new conversation",
+    "New conversation"
+   ]
+  },
+  "message_input": {
+   "labels": [
+    "Text message",
+    "Message",
+    "RCS message",
+    "Chat message"
+   ],
+   "avoid": [
+    "Voice"
+   ]
+  },
+  "send": {
+   "labels": [
+    "Send SMS",
+    "Send message",
+    "Send"
+   ],
+   "avoid": [
+    "Send to"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Messages",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search conversations",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "new_chat": {
+   "desc": "Start a new conversation",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "start_chat"
+    }
+   ]
+  },
+  "open_chat": {
+   "desc": "Find a conversation and open it",
+   "args": [
+    "contact"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "contact"
+    },
+    {
+     "op": "wait",
+     "ms": 1200
+    },
+    {
+     "op": "click_label",
+     "arg": "contact",
+     "top": 0.15
+    }
+   ]
+  },
+  "draft_message": {
+   "desc": "Open a conversation and type a message WITHOUT sending",
+   "args": [
+    "contact",
+    "text"
+   ],
+   "risk": "medium",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "contact"
+    },
+    {
+     "op": "wait",
+     "ms": 1200
+    },
+    {
+     "op": "click_label",
+     "arg": "contact",
+     "top": 0.15
+    },
+    {
+     "op": "click",
+     "anchor": "message_input"
+    },
+    {
+     "op": "type",
+     "arg": "text"
+    }
+   ]
+  },
+  "send_message": {
+   "desc": "Open a conversation, type and SEND (asks you first)",
+   "args": [
+    "contact",
+    "text"
+   ],
+   "risk": "high",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "contact"
+    },
+    {
+     "op": "wait",
+     "ms": 1200
+    },
+    {
+     "op": "click_label",
+     "arg": "contact",
+     "top": 0.15
+    },
+    {
+     "op": "click",
+     "anchor": "message_input"
+    },
+    {
+     "op": "type",
+     "arg": "text"
+    },
+    {
+     "op": "click",
+     "anchor": "send",
+     "allow": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "key": "files",
+ "label": "Files by Google",
+ "aliases": [
+  "google files",
+  "files by google",
+  "file manager"
+ ],
+ "packages": [
+  "com.google.android.apps.nbu.files"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search"
+   ],
+   "region": [
+    0.75,
+    0,
+    1,
+    0.13
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Files by Google",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search files on the phone",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "search",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  }
+ }
+}

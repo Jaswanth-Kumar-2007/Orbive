@@ -1,0 +1,262 @@
+{
+ "key": "playstore",
+ "label": "Play Store",
+ "aliases": [
+  "play store",
+  "google play",
+  "playstore",
+  "app store"
+ ],
+ "packages": [
+  "com.android.vending"
+ ],
+ "anchors": {
+  "search_bar": {
+   "labels": [
+    "Search apps & games",
+    "Search for apps & games",
+    "Search Google Play",
+    "Search"
+   ],
+   "avoid": [
+    "Voice search",
+    "Search history"
+   ],
+   "fx": 0.5,
+   "fy": 0.07
+  },
+  "search_field": {
+   "labels": [
+    "Search apps & games",
+    "Search for apps & games",
+    "Search Google Play",
+    "Search"
+   ],
+   "avoid": [
+    "Voice search"
+   ],
+   "fx": 0.5,
+   "fy": 0.07
+  },
+  "tab_apps": {
+   "labels": [
+    "Apps"
+   ]
+  },
+  "tab_games": {
+   "labels": [
+    "Games"
+   ]
+  },
+  "tab_search": {
+   "labels": [
+    "Search"
+   ],
+   "avoid": [
+    "Search apps",
+    "Search for"
+   ]
+  },
+  "install": {
+   "labels": [
+    "Install",
+    "Get"
+   ],
+   "avoid": [
+    "Install on",
+    "Install with"
+   ]
+  },
+  "update": {
+   "labels": [
+    "Update"
+   ],
+   "avoid": [
+    "Update all"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open the Play Store",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search apps and games",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search_bar"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "apps": {
+   "desc": "Open the Apps tab",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "tab_apps"
+    }
+   ]
+  },
+  "games": {
+   "desc": "Open the Games tab",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "tab_games"
+    }
+   ]
+  },
+  "open_result": {
+   "desc": "Search and open the best match (no install)",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search_bar"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  },
+  "install": {
+   "desc": "Search, open the best match and INSTALL it (asks you first)",
+   "args": [
+    "query"
+   ],
+   "risk": "high",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search_bar"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    },
+    {
+     "op": "click",
+     "anchor": "install",
+     "allow": true
+    }
+   ]
+  },
+  "select_result": {
+   "desc": "Search, then open the Nth result (1 = first)",
+   "args": [
+    "query",
+    "index"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search_bar"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index_arg": "index",
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  }
+ }
+}

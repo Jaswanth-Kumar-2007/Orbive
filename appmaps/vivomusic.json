@@ -1,0 +1,137 @@
+{
+ "key": "vivomusic",
+ "label": "Music",
+ "aliases": [
+  "vivo music",
+  "i music",
+  "music player"
+ ],
+ "packages": [
+  "com.android.bbkmusic"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search"
+   ],
+   "region": [
+    0,
+    0,
+    1,
+    0.13
+   ]
+  },
+  "songs": {
+   "labels": [
+    "Songs"
+   ]
+  },
+  "artists": {
+   "labels": [
+    "Artists"
+   ]
+  },
+  "albums": {
+   "labels": [
+    "Albums"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Music",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search music on the phone",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "search",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "songs": {
+   "desc": "Songs on the phone",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "songs",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "songs"
+    }
+   ]
+  },
+  "artists": {
+   "desc": "Artists",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "artists",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "artists"
+    }
+   ]
+  },
+  "albums": {
+   "desc": "Music albums",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "albums",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "albums"
+    }
+   ]
+  }
+ }
+}

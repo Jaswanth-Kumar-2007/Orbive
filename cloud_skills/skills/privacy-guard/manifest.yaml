@@ -1,0 +1,4 @@
+id: android.privacy-guard
+category: safety
+min_android: 29
+tier: required

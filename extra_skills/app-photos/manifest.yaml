@@ -1,0 +1,4 @@
+id: android.app-photos
+category: apps
+min_android: 29
+tier: optional

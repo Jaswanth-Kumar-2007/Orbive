@@ -1,0 +1,14 @@
+rules_version = '2';
+// Cloud skill catalog: anyone can read the public skill text, nobody can write from the app.
+// Upload skills yourself in the Firebase console (Storage) or with the Admin SDK.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /skills/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

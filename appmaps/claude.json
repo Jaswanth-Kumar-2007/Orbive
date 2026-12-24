@@ -1,0 +1,58 @@
+{
+ "key": "claude",
+ "label": "Claude",
+ "aliases": [
+  "claude ai",
+  "anthropic claude"
+ ],
+ "packages": [
+  "com.anthropic.claude"
+ ],
+ "anchors": {
+  "message_input": {
+   "labels": [
+    "Ask Claude",
+    "Reply to Claude",
+    "Chat with Claude"
+   ],
+   "region": [
+    0,
+    0.4,
+    1,
+    1
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Claude",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "draft": {
+   "desc": "Type a question into Claude without sending it",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "message_input"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    }
+   ]
+  }
+ }
+}

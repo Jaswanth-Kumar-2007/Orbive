@@ -1,0 +1,4 @@
+id: android.phone-setup-doctor
+category: setup
+min_android: 29
+tier: optional

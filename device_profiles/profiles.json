@@ -1,0 +1,135 @@
+{
+ "_about": "Phone-family behaviour used by recents, last-app and gestures. verified=true means the values were read from a real phone over adb; verified=false are the brand's usual behaviour and are re-learned on the phone by 'Scan this phone'.",
+ "families": {
+  "vivo_origin": {
+   "match": {
+    "brand": [
+     "vivo",
+     "iqoo"
+    ]
+   },
+   "verified": true,
+   "scanned_on": "vivo V2437, OriginOS 7, Android 16",
+   "recents": {
+    "layout": "carousel",
+    "dismiss": "up",
+    "older_swipe": "right",
+    "clear_all_labels": [
+     "clear all"
+    ],
+    "clear_all_pos": [
+     0.5,
+     0.915
+    ],
+    "card_top": 0.114,
+    "card_bottom": 0.84
+   },
+   "all_apps": "home_is_drawer",
+   "notes": "Gesture navigation; swipe up from the bottom edge is the Control Centre; notifications from the top. Home screen holds every app (launcher_style=1) and folders; no separate app drawer."
+  },
+  "xiaomi_hyperos": {
+   "match": {
+    "brand": [
+     "xiaomi",
+     "redmi",
+     "poco"
+    ]
+   },
+   "verified": false,
+   "recents": {
+    "layout": "grid",
+    "dismiss": "up",
+    "older_swipe": "right",
+    "clear_all_labels": [
+     "clear all",
+     "close all",
+     "clear"
+    ],
+    "clear_all_pos": [
+     0.5,
+     0.9
+    ],
+    "card_top": 0.12,
+    "card_bottom": 0.78
+   },
+   "all_apps": "optional_drawer",
+   "notes": "Home screen can hold every app or use an app drawer (swipe up). Control Centre is pulled from the top-right, notifications from the top-left."
+  },
+  "oplus_coloros": {
+   "match": {
+    "brand": [
+     "realme",
+     "oneplus",
+     "oppo"
+    ]
+   },
+   "verified": false,
+   "recents": {
+    "layout": "carousel",
+    "dismiss": "up",
+    "older_swipe": "right",
+    "clear_all_labels": [
+     "clear all",
+     "close all",
+     "clear"
+    ],
+    "clear_all_pos": [
+     0.5,
+     0.92
+    ],
+    "card_top": 0.12,
+    "card_bottom": 0.78
+   },
+   "all_apps": "drawer",
+   "notes": "App drawer opens with a swipe up on the home screen. Quick settings: pull down once for notifications, twice (or from the right) for quick tiles."
+  },
+  "samsung_oneui": {
+   "match": {
+    "brand": [
+     "samsung"
+    ]
+   },
+   "verified": false,
+   "recents": {
+    "layout": "carousel",
+    "dismiss": "up",
+    "older_swipe": "right",
+    "clear_all_labels": [
+     "close all",
+     "clear all"
+    ],
+    "clear_all_pos": [
+     0.5,
+     0.88
+    ],
+    "card_top": 0.12,
+    "card_bottom": 0.78
+   },
+   "all_apps": "drawer",
+   "notes": "One UI: app drawer opens with a swipe up on the home screen; recents shows a Close all button under the cards."
+  },
+  "default": {
+   "match": {},
+   "verified": false,
+   "recents": {
+    "layout": "carousel",
+    "dismiss": "up",
+    "older_swipe": "right",
+    "clear_all_labels": [
+     "clear all",
+     "close all",
+     "dismiss all",
+     "remove all"
+    ],
+    "clear_all_pos": [
+     0.5,
+     0.9
+    ],
+    "card_top": 0.12,
+    "card_bottom": 0.8
+   },
+   "all_apps": "drawer",
+   "notes": "Stock Android behaviour."
+  }
+ }
+}

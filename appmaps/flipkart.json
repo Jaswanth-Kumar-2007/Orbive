@@ -1,0 +1,190 @@
+{
+ "key": "flipkart",
+ "label": "Flipkart",
+ "aliases": [
+  "flipkart",
+  "flip kart"
+ ],
+ "packages": [
+  "com.flipkart.android"
+ ],
+ "verified_on_vivo": [],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search for Products, Brands and More",
+    "Search for products",
+    "Search"
+   ],
+   "avoid": [
+    "Voice",
+    "Scan",
+    "scan it",
+    "Camera"
+   ],
+   "fx": 0.5,
+   "fy": 0.1
+  },
+  "cart": {
+   "labels": [
+    "Cart",
+    "My Cart",
+    "View cart"
+   ]
+  },
+  "orders": {
+   "labels": [
+    "Orders",
+    "Your Orders"
+   ]
+  },
+  "account": {
+   "labels": [
+    "Account",
+    "Profile",
+    "You"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Flipkart",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search Flipkart",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "open_result": {
+   "desc": "Search and open the first result (never buys)",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1800
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  },
+  "select_result": {
+   "desc": "Search, then open the Nth result (never buys)",
+   "args": [
+    "query",
+    "index"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1800
+    },
+    {
+     "op": "pick",
+     "index_arg": "index",
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  },
+  "cart": {
+   "desc": "Open the cart (never checks out)",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "cart"
+    }
+   ]
+  },
+  "orders": {
+   "desc": "Open your orders",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "orders",
+     "optional": true
+    }
+   ]
+  }
+ }
+}

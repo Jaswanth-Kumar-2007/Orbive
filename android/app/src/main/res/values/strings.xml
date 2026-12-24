@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_description">Lets Orbive type text, tap buttons, scroll and press Back/Home in other apps ONLY when you ask it to. Orbive never acts on its own, never types into password fields, and does not record your screen.</string>
+</resources>

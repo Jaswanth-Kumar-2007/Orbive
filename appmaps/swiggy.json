@@ -1,0 +1,237 @@
+{
+ "key": "swiggy",
+ "label": "Swiggy",
+ "aliases": [
+  "swiggy"
+ ],
+ "packages": [
+  "in.swiggy.android"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search",
+    "Search for restaurants and food",
+    "Search for"
+   ],
+   "avoid": [
+    "Voice"
+   ],
+   "fx": 0.5,
+   "fy": 0.1
+  },
+  "food": {
+   "labels": [
+    "Food",
+    "Swiggy"
+   ]
+  },
+  "instamart": {
+   "labels": [
+    "Instamart"
+   ]
+  },
+  "dineout": {
+   "labels": [
+    "Dineout"
+   ]
+  },
+  "cart": {
+   "labels": [
+    "Cart",
+    "View cart"
+   ],
+   "avoid": [
+    "Add to cart"
+   ]
+  },
+  "orders": {
+   "labels": [
+    "Orders",
+    "Order history"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Swiggy",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search food or restaurants",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "food": {
+   "desc": "Open Food",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "food"
+    }
+   ]
+  },
+  "instamart": {
+   "desc": "Open Instamart",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "instamart"
+    }
+   ]
+  },
+  "dineout": {
+   "desc": "Open Dineout",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "dineout"
+    }
+   ]
+  },
+  "cart": {
+   "desc": "Open the cart (never places the order)",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "cart"
+    }
+   ]
+  },
+  "orders": {
+   "desc": "Open your past orders",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "orders"
+    }
+   ]
+  },
+  "open_result": {
+   "desc": "Search and open the first result (no ordering)",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index": 1,
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  },
+  "select_result": {
+   "desc": "Search, then open the Nth result (1 = first)",
+   "args": [
+    "query",
+    "index"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    },
+    {
+     "op": "wait",
+     "ms": 1500
+    },
+    {
+     "op": "pick",
+     "index_arg": "index",
+     "skip": [
+      "Sponsored",
+      "Ad",
+      "Promoted"
+     ],
+     "min_len": 3,
+     "top": 0.15
+    }
+   ]
+  }
+ }
+}

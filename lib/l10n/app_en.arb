@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "navTerminal": "Terminal",
+  "navProviders": "Providers",
+  "navSkills": "Skills",
+  "navSettings": "Settings",
+  "commandHint": "Command Orbive…",
+  "redirectHint": "Redirect Orbive…",
+  "tapOrbToSpeak": "Tap the mic to speak",
+  "simpleCommandsNote": "Simple commands run on the phone without AI",
+  "languageTitle": "Language",
+  "languageHelp": "Used for listening, replies and the main screens. Automatic answers in the language you use, but the microphone listens in your phone's language. You can also say \"speak in Telugu\".",
+  "langAuto": "Automatic",
+  "cursorModeTitle": "Cursor mode",
+  "voiceTitle": "Voice and language",
+  "speakAnswers": "Speak answers aloud",
+  "speakAnswersHelp": "Uses your phone's text-to-speech engine.",
+  "speechSpeed": "Speed",
+  "voiceMissing": "Your phone has no voice for this language yet. Install it in Android settings under Text-to-speech.",
+  "settingsTitle": "SETTINGS"
+}

@@ -1,0 +1,4 @@
+id: android.app-chatgpt
+category: apps
+min_android: 29
+tier: optional

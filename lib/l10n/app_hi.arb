@@ -1,0 +1,21 @@
+{
+  "@@locale": "hi",
+  "navTerminal": "टर्मिनल",
+  "navProviders": "प्रोवाइडर",
+  "navSkills": "स्किल",
+  "navSettings": "सेटिंग्स",
+  "commandHint": "Orbive से कहें…",
+  "redirectHint": "बदलाव बताएँ…",
+  "tapOrbToSpeak": "बोलने के लिए माइक दबाएँ",
+  "simpleCommandsNote": "आसान कमांड बिना AI के फ़ोन पर ही चलते हैं",
+  "languageTitle": "भाषा",
+  "languageHelp": "सुनने, जवाब देने और मुख्य स्क्रीन के लिए यही भाषा इस्तेमाल होती है। ऑटोमैटिक में जवाब आपकी भाषा में मिलता है, पर माइक फ़ोन की भाषा में सुनता है। \"इंग्लिश में बात करो\" भी कह सकते हैं।",
+  "langAuto": "ऑटोमैटिक",
+  "cursorModeTitle": "कर्सर मोड",
+  "voiceTitle": "आवाज़ और भाषा",
+  "speakAnswers": "जवाब बोलकर सुनाएँ",
+  "speakAnswersHelp": "आपके फ़ोन का टेक्स्ट-टू-स्पीच इस्तेमाल होता है।",
+  "speechSpeed": "गति",
+  "voiceMissing": "आपके फ़ोन में इस भाषा की आवाज़ नहीं है। Android सेटिंग्स में Text-to-speech से इंस्टॉल करें।",
+  "settingsTitle": "सेटिंग्स"
+}

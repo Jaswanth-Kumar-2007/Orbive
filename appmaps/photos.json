@@ -1,0 +1,99 @@
+{
+ "key": "photos",
+ "label": "Google Photos",
+ "aliases": [
+  "photos",
+  "google photos"
+ ],
+ "packages": [
+  "com.google.android.apps.photos"
+ ],
+ "verified_on_vivo": [
+  "search",
+  "collections"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search"
+   ],
+   "avoid": [
+    "Voice"
+   ]
+  },
+  "photos": {
+   "labels": [
+    "Photos"
+   ]
+  },
+  "collections": {
+   "labels": [
+    "Collections",
+    "Albums"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Google Photos",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search your photos",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "albums": {
+   "desc": "Open albums (Collections)",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "collections"
+    }
+   ]
+  },
+  "photos": {
+   "desc": "Open your photos",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "photos"
+    }
+   ]
+  }
+ }
+}

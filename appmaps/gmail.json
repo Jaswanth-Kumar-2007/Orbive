@@ -1,0 +1,96 @@
+{
+ "key": "gmail",
+ "label": "Gmail",
+ "aliases": [
+  "gmail",
+  "mail",
+  "email"
+ ],
+ "packages": [
+  "com.google.android.gm"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search in mail"
+   ],
+   "fx": 0.5,
+   "fy": 0.08,
+   "fallback": true
+  },
+  "compose": {
+   "labels": [
+    "Compose"
+   ]
+  },
+  "inbox": {
+   "labels": [
+    "Inbox"
+   ]
+  }
+ },
+ "actions": {
+  "open_inbox": {
+   "desc": "Open the Gmail inbox",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search mail",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "open": {
+   "desc": "Open Gmail",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "compose": {
+   "desc": "Open an empty new mail (nothing is sent)",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "compose",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "compose"
+    }
+   ]
+  }
+ }
+}

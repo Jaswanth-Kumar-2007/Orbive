@@ -1,0 +1,107 @@
+{
+ "key": "discord",
+ "label": "Discord",
+ "aliases": [
+  "discord"
+ ],
+ "packages": [
+  "com.discord"
+ ],
+ "verified_on_vivo": [
+  "search",
+  "notifications"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search"
+   ],
+   "avoid": [
+    "Voice"
+   ],
+   "fx": 0.5,
+   "fy": 0.115
+  },
+  "notifications": {
+   "labels": [
+    "Notifications"
+   ]
+  },
+  "you": {
+   "labels": [
+    "You",
+    "Profile"
+   ]
+  },
+  "dms": {
+   "labels": [
+    "Direct Messages",
+    "Messages",
+    "DMs"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Discord",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search servers, people and messages",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "notifications": {
+   "desc": "Open notifications",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "notifications"
+    }
+   ]
+  },
+  "messages": {
+   "desc": "Open direct messages",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "dms"
+    }
+   ]
+  }
+ }
+}

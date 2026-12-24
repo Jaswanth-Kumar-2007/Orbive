@@ -1,0 +1,124 @@
+{
+ "key": "x",
+ "label": "X",
+ "aliases": [
+  "x",
+  "twitter",
+  "x app"
+ ],
+ "packages": [
+  "com.twitter.android"
+ ],
+ "verified_on_vivo": [
+  "home_title"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search and Explore",
+    "Search"
+   ],
+   "avoid": [
+    "Voice"
+   ]
+  },
+  "home": {
+   "labels": [
+    "Home"
+   ]
+  },
+  "notifications": {
+   "labels": [
+    "Notifications"
+   ]
+  },
+  "messages": {
+   "labels": [
+    "Messages",
+    "Chat"
+   ]
+  },
+  "drawer": {
+   "labels": [
+    "Show navigation drawer"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open X",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search X",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "home": {
+   "desc": "Open the home timeline",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "home"
+    }
+   ]
+  },
+  "notifications": {
+   "desc": "Open notifications",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "notifications"
+    }
+   ]
+  },
+  "messages": {
+   "desc": "Open messages",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "messages"
+    }
+   ]
+  }
+ }
+}

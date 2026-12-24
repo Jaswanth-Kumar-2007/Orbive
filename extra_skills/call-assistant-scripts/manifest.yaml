@@ -1,0 +1,4 @@
+id: android.call-assistant-scripts
+category: calls
+min_android: 29
+tier: optional

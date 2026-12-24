@@ -1,0 +1,109 @@
+{
+ "key": "albums",
+ "label": "Albums",
+ "aliases": [
+  "albums",
+  "album",
+  "gallery",
+  "vivo gallery"
+ ],
+ "packages": [
+  "com.vivo.gallery",
+  "com.sec.android.gallery3d",
+  "com.miui.gallery",
+  "com.coloros.gallery3d",
+  "com.oneplus.gallery"
+ ],
+ "verified_on_vivo": [
+  "search",
+  "photos"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search"
+   ],
+   "avoid": [
+    "Voice"
+   ]
+  },
+  "photos": {
+   "labels": [
+    "Photos"
+   ]
+  },
+  "albums": {
+   "labels": [
+    "Albums"
+   ]
+  },
+  "recommended": {
+   "labels": [
+    "Recommended"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Albums",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search the gallery",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "albums": {
+   "desc": "Open the albums tab",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "albums"
+    }
+   ]
+  },
+  "photos": {
+   "desc": "Open all photos",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click",
+     "anchor": "photos"
+    }
+   ]
+  }
+ }
+}

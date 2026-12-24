@@ -1,0 +1,128 @@
+{
+ "key": "maps",
+ "label": "Google Maps",
+ "aliases": [
+  "google maps",
+  "map"
+ ],
+ "packages": [
+  "com.google.android.apps.maps"
+ ],
+ "anchors": {
+  "search": {
+   "labels": [
+    "Search here"
+   ],
+   "avoid": [
+    "Voice"
+   ],
+   "region": [
+    0,
+    0,
+    1,
+    0.13
+   ]
+  },
+  "explore": {
+   "labels": [
+    "Explore"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "you": {
+   "labels": [
+    "You",
+    "Saved"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Google Maps",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search for a place",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "search",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    },
+    {
+     "op": "submit"
+    }
+   ]
+  },
+  "explore": {
+   "desc": "Explore nearby",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "explore",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "explore"
+    }
+   ]
+  },
+  "saved": {
+   "desc": "Your saved places and lists",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "you",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "you"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "key": "substack",
+ "label": "Substack",
+ "aliases": [
+  "sub stack"
+ ],
+ "packages": [
+  "com.substack.app"
+ ],
+ "anchors": {
+  "home": {
+   "labels": [
+    "Home"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "read": {
+   "labels": [
+    "Read"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "podcasts": {
+   "labels": [
+    "Podcasts"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  },
+  "activity": {
+   "labels": [
+    "Activity"
+   ],
+   "region": [
+    0,
+    0.88,
+    1,
+    1
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open Substack",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "home": {
+   "desc": "Substack home",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "home",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "home"
+    }
+   ]
+  },
+  "read": {
+   "desc": "Your reading list",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "read",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "read"
+    }
+   ]
+  },
+  "podcasts": {
+   "desc": "Podcasts",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "podcasts",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "podcasts"
+    }
+   ]
+  },
+  "activity": {
+   "desc": "Activity",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "reach",
+     "anchor": "activity",
+     "max_back": 3
+    },
+    {
+     "op": "click",
+     "anchor": "activity"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,4 @@
+id: android.cursor-navigation
+category: device
+min_android: 29
+tier: optional

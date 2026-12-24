@@ -1,0 +1,864 @@
+{
+ "_methods": {
+  "intent": "Android intent or deep link",
+  "playbook": "Orbive's saved, semantic app map",
+  "accessibility": "Accessibility Service (labels, not coordinates)",
+  "visual": "User-approved screenshot understanding",
+  "manual": "You do it; Orbive guides"
+ },
+ "apps": [
+  {
+   "name": "WhatsApp",
+   "category": "Communication",
+   "packages": [
+    "com.whatsapp"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "send message",
+    "call"
+   ],
+   "official_api": "WhatsApp Business Platform (business only)",
+   "notes": "Orbive drafts a message and asks before it is sent."
+  },
+  {
+   "name": "Telegram",
+   "category": "Communication",
+   "packages": [
+    "org.telegram.messenger"
+   ],
+   "methods": [
+    "intent",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "send message"
+   ],
+   "official_api": "Telegram Bot/TDLib (not integrated)",
+   "notes": ""
+  },
+  {
+   "name": "Gmail",
+   "category": "Communication",
+   "packages": [
+    "com.google.android.gm"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "send mail",
+    "delete"
+   ],
+   "official_api": "Gmail API with OAuth (not integrated)",
+   "notes": "Compose opens a draft through a mailto link; sending is always yours."
+  },
+  {
+   "name": "Google Messages",
+   "category": "Communication",
+   "packages": [
+    "com.google.android.apps.messaging"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "send message"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Outlook",
+   "category": "Communication",
+   "packages": [
+    "com.microsoft.office.outlook"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "send mail"
+   ],
+   "official_api": "Microsoft Graph (not integrated)",
+   "notes": ""
+  },
+  {
+   "name": "Instagram",
+   "category": "Social",
+   "packages": [
+    "com.instagram.android"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "post",
+    "send message",
+    "follow"
+   ],
+   "official_api": "",
+   "notes": "No public API for personal accounts; posting always asks you."
+  },
+  {
+   "name": "Facebook",
+   "category": "Social",
+   "packages": [
+    "com.facebook.katana"
+   ],
+   "methods": [
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "post",
+    "send message"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Snapchat",
+   "category": "Social",
+   "packages": [
+    "com.snapchat.android"
+   ],
+   "methods": [
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "post",
+    "send message"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "X",
+   "category": "Social",
+   "packages": [
+    "com.twitter.android"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "post",
+    "send message"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Reddit",
+   "category": "Social",
+   "packages": [
+    "com.reddit.frontpage"
+   ],
+   "methods": [
+    "intent",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "post",
+    "comment"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "YouTube",
+   "category": "Video",
+   "packages": [
+    "com.google.android.youtube"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [],
+   "official_api": "YouTube Data API (not integrated)",
+   "notes": ""
+  },
+  {
+   "name": "YouTube Music",
+   "category": "Video",
+   "packages": [
+    "com.google.android.apps.youtube.music"
+   ],
+   "methods": [
+    "intent",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Spotify",
+   "category": "Video",
+   "packages": [
+    "com.spotify.music"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [],
+   "official_api": "Spotify Web API / App Remote (not integrated)",
+   "notes": ""
+  },
+  {
+   "name": "Netflix",
+   "category": "Video",
+   "packages": [
+    "com.netflix.mediaclient"
+   ],
+   "methods": [
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": "Screens may block screenshots; Accessibility still works."
+  },
+  {
+   "name": "Prime Video",
+   "category": "Video",
+   "packages": [
+    "com.amazon.avod.thirdpartyclient"
+   ],
+   "methods": [
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "purchase",
+    "rent"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Google Calendar",
+   "category": "Productivity",
+   "packages": [
+    "com.google.android.calendar"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "delete event"
+   ],
+   "official_api": "Android Calendar Provider (integrated, needs Calendar permission)",
+   "notes": "Events are created and changed through the calendar tools, not by tapping."
+  },
+  {
+   "name": "Google Drive",
+   "category": "Productivity",
+   "packages": [
+    "com.google.android.apps.docs"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "share",
+    "delete"
+   ],
+   "official_api": "Drive API (not integrated)",
+   "notes": ""
+  },
+  {
+   "name": "Google Docs",
+   "category": "Productivity",
+   "packages": [
+    "com.google.android.apps.docs.editors.docs"
+   ],
+   "methods": [
+    "intent",
+    "accessibility"
+   ],
+   "sensitive": [
+    "share"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Google Sheets",
+   "category": "Productivity",
+   "packages": [
+    "com.google.android.apps.docs.editors.sheets"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "share"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Microsoft 365",
+   "category": "Productivity",
+   "packages": [
+    "com.microsoft.office.officehubrow"
+   ],
+   "methods": [
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Microsoft Teams",
+   "category": "Productivity",
+   "packages": [
+    "com.microsoft.teams"
+   ],
+   "methods": [
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "send message",
+    "join call"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Google Keep",
+   "category": "Productivity",
+   "packages": [
+    "com.google.android.keep"
+   ],
+   "methods": [
+    "intent",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Chrome",
+   "category": "Browser",
+   "packages": [
+    "com.android.chrome"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "sign in",
+    "download"
+   ],
+   "official_api": "",
+   "notes": "Page text is read as untrusted."
+  },
+  {
+   "name": "Samsung Internet",
+   "category": "Browser",
+   "packages": [
+    "com.sec.android.app.sbrowser"
+   ],
+   "methods": [
+    "intent",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Firefox",
+   "category": "Browser",
+   "packages": [
+    "org.mozilla.firefox"
+   ],
+   "methods": [
+    "intent",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Brave",
+   "category": "Browser",
+   "packages": [
+    "com.brave.browser"
+   ],
+   "methods": [
+    "intent",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Google Maps",
+   "category": "Navigation",
+   "packages": [
+    "com.google.android.apps.maps"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "Google Maps URLs / Intents (integrated)",
+   "notes": "Search and directions open through map links."
+  },
+  {
+   "name": "Amazon",
+   "category": "Shopping",
+   "packages": [
+    "in.amazon.mShop.android.shopping",
+    "com.amazon.mShop.android.shopping"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "buy",
+    "pay",
+    "place order"
+   ],
+   "official_api": "",
+   "notes": "Search and cart only. Checkout and payment are always yours."
+  },
+  {
+   "name": "Flipkart",
+   "category": "Shopping",
+   "packages": [
+    "com.flipkart.android"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "buy",
+    "pay",
+    "place order"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Myntra",
+   "category": "Shopping",
+   "packages": [
+    "com.myntra.android"
+   ],
+   "methods": [
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "buy",
+    "pay",
+    "place order"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Google Classroom",
+   "category": "Education",
+   "packages": [
+    "com.google.android.apps.classroom"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "submit"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Coursera",
+   "category": "Education",
+   "packages": [
+    "org.coursera.android"
+   ],
+   "methods": [
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Udemy",
+   "category": "Education",
+   "packages": [
+    "com.udemy.android"
+   ],
+   "methods": [
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "purchase"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Google Files",
+   "category": "Files",
+   "packages": [
+    "com.google.android.apps.nbu.files"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "delete"
+   ],
+   "official_api": "Android storage framework (integrated: one folder you choose)",
+   "notes": ""
+  },
+  {
+   "name": "Samsung My Files",
+   "category": "Files",
+   "packages": [
+    "com.sec.android.app.myfiles"
+   ],
+   "methods": [
+    "accessibility"
+   ],
+   "sensitive": [
+    "delete"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Contacts",
+   "category": "Utilities",
+   "packages": [
+    "com.android.contacts",
+    "com.google.android.contacts",
+    "com.samsung.android.app.contacts",
+    "com.miui.contacts"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "Android Contacts Provider",
+   "notes": ""
+  },
+  {
+   "name": "Phone",
+   "category": "Utilities",
+   "packages": [
+    "com.android.contacts",
+    "com.google.android.dialer",
+    "com.android.dialer",
+    "com.samsung.android.dialer",
+    "com.miui.contacts"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "call"
+   ],
+   "official_api": "",
+   "notes": "Opens the dialer with the number filled in; you press call."
+  },
+  {
+   "name": "Clock",
+   "category": "Utilities",
+   "packages": [
+    "com.google.android.deskclock",
+    "com.android.deskclock",
+    "com.sec.android.app.clockpackage",
+    "com.coloros.alarmclock"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Camera",
+   "category": "Utilities",
+   "packages": [
+    "com.android.camera",
+    "com.android.camera2",
+    "com.google.android.GoogleCamera",
+    "com.sec.android.app.camera",
+    "com.oplus.camera"
+   ],
+   "methods": [
+    "intent",
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Gallery",
+   "category": "Utilities",
+   "packages": [
+    "com.vivo.gallery",
+    "com.google.android.apps.photos",
+    "com.sec.android.gallery3d",
+    "com.miui.gallery",
+    "com.coloros.gallery3d",
+    "com.oneplus.gallery"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "delete"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Android Settings",
+   "category": "Utilities",
+   "packages": [
+    "com.android.settings"
+   ],
+   "methods": [
+    "intent",
+    "accessibility"
+   ],
+   "sensitive": [
+    "change security settings"
+   ],
+   "official_api": "",
+   "notes": "Orbive opens pages and explains; security and permission switches stay yours."
+  },
+  {
+   "name": "Discord",
+   "category": "Social",
+   "packages": [
+    "com.discord"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "send message"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "LinkedIn",
+   "category": "Social",
+   "packages": [
+    "com.linkedin.android"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "post",
+    "send message"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "ChatGPT",
+   "category": "Productivity",
+   "packages": [
+    "com.openai.chatgpt"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [
+    "send message"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Swiggy",
+   "category": "Shopping",
+   "packages": [
+    "in.swiggy.android"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "order",
+    "pay"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Zomato",
+   "category": "Shopping",
+   "packages": [
+    "com.application.zomato"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "order",
+    "pay"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Blinkit",
+   "category": "Shopping",
+   "packages": [
+    "com.grofers.customerapp"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility",
+    "visual"
+   ],
+   "sensitive": [
+    "order",
+    "pay"
+   ],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "vivo Music",
+   "category": "Media",
+   "packages": [
+    "com.android.bbkmusic"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Claude",
+   "category": "AI",
+   "packages": [
+    "com.anthropic.claude"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Strava",
+   "category": "Fitness",
+   "packages": [
+    "com.strava"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  },
+  {
+   "name": "Substack",
+   "category": "Reading",
+   "packages": [
+    "com.substack.app"
+   ],
+   "methods": [
+    "playbook",
+    "accessibility"
+   ],
+   "sensitive": [],
+   "official_api": "",
+   "notes": ""
+  }
+ ]
+}

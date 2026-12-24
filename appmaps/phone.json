@@ -1,0 +1,181 @@
+{
+ "key": "phone",
+ "label": "Phone",
+ "aliases": [
+  "phone",
+  "dialer",
+  "contacts",
+  "contact",
+  "call log",
+  "phone book",
+  "dial pad",
+  "keypad"
+ ],
+ "packages": [
+  "com.android.contacts",
+  "com.google.android.dialer",
+  "com.android.dialer",
+  "com.samsung.android.dialer",
+  "com.samsung.android.contacts"
+ ],
+ "anchors": {
+  "keypad": {
+   "labels": [
+    "Expand Dialpad",
+    "Keypad",
+    "Dialpad",
+    "Dial pad"
+   ],
+   "avoid": [
+    "Phone number"
+   ],
+   "fx": 0.14,
+   "fy": 0.78
+  },
+  "recents": {
+   "labels": [
+    "Recents",
+    "Call log"
+   ]
+  },
+  "contacts": {
+   "labels": [
+    "Contacts"
+   ]
+  },
+  "favorites": {
+   "labels": [
+    "Favorites",
+    "Favourites"
+   ]
+  },
+  "search": {
+   "labels": [
+    "Search",
+    "Search contacts",
+    "Search contacts & places"
+   ],
+   "avoid": [
+    "Voice"
+   ],
+   "fx": 0.77,
+   "fy": 0.1
+  },
+  "collapse": {
+   "labels": [
+    "Collapse Dialpad",
+    "Hide keypad"
+   ]
+  }
+ },
+ "actions": {
+  "open": {
+   "desc": "Open the Phone app",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    }
+   ]
+  },
+  "recents": {
+   "desc": "Open the call log (the Dial page)",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open_dialer"
+    }
+   ]
+  },
+  "contacts": {
+   "desc": "Open Contacts",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click_if",
+     "anchor": "collapse",
+     "timeout": 1500
+    },
+    {
+     "op": "click",
+     "anchor": "contacts"
+    }
+   ]
+  },
+  "keypad": {
+   "desc": "Open the keypad",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open_dialer"
+    }
+   ]
+  },
+  "favorites": {
+   "desc": "Open favourites",
+   "args": [],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open"
+    },
+    {
+     "op": "click_if",
+     "anchor": "collapse",
+     "timeout": 1500
+    },
+    {
+     "op": "click",
+     "anchor": "favorites"
+    }
+   ]
+  },
+  "search": {
+   "desc": "Search your contacts",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open_dialer"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    }
+   ]
+  },
+  "open_contact": {
+   "desc": "Search the contacts for a name and show the matches (never taps a result: on this dialer a tap can place a call)",
+   "args": [
+    "query"
+   ],
+   "risk": "low",
+   "steps": [
+    {
+     "op": "open_dialer"
+    },
+    {
+     "op": "click",
+     "anchor": "search"
+    },
+    {
+     "op": "type",
+     "arg": "query"
+    }
+   ]
+  }
+ }
+}

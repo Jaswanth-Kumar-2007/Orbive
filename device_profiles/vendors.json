@@ -1,0 +1,176 @@
+{
+ "_about": "Settings names and paths for keeping Orbive running, per phone maker. Read from dontkillmyapp.com and Samsung support pages on 2026-12-24. Menu names differ by model, region and OS version, so Orbive shows these as guidance and only ever opens official Android settings screens.",
+ "families": {
+  "samsung": {
+   "name": "Samsung One UI",
+   "match": [
+    "samsung"
+   ],
+   "source": [
+    "https://www.samsung.com/us/support/answer/ANS10003442/",
+    "https://dontkillmyapp.com/samsung"
+   ],
+   "steps": [
+    {
+     "title": "Never sleeping apps",
+     "path": "Settings > Battery and device care > Battery > Background usage limits > Never sleeping apps > + > Orbive",
+     "note": "Also turn off 'Put unused apps to sleep' or remove Orbive from Sleeping apps and Deep sleeping apps."
+    },
+    {
+     "title": "Unrestricted battery",
+     "path": "Settings > Apps > Orbive > Battery > Unrestricted",
+     "note": "Android 13 and newer keep this in the app's own page; Android 11-12 use Battery > Battery optimization > All apps > Orbive > Don't optimize."
+    }
+   ]
+  },
+  "xiaomi": {
+   "name": "Xiaomi HyperOS / MIUI (Redmi, POCO)",
+   "match": [
+    "xiaomi",
+    "redmi",
+    "poco"
+   ],
+   "source": [
+    "https://dontkillmyapp.com/xiaomi"
+   ],
+   "steps": [
+    {
+     "title": "Autostart",
+     "path": "Settings > Apps > Manage apps > Orbive > Autostart (MIUI 14 and HyperOS: App permissions > Background autostart)",
+     "note": "Older MIUI: Security app > Permissions > Autostart."
+    },
+    {
+     "title": "Battery saver: no restrictions",
+     "path": "Settings > Apps > Manage apps > Orbive > Battery saver > No restrictions",
+     "note": "Older MIUI: Security > Battery > App battery saver."
+    },
+    {
+     "title": "Lock in recent apps",
+     "path": "Open Recent apps, long-press the Orbive card, tap the lock",
+     "note": "Stops 'clear all' from closing Orbive."
+    }
+   ]
+  },
+  "realme": {
+   "name": "Realme UI",
+   "match": [
+    "realme"
+   ],
+   "source": [
+    "https://dontkillmyapp.com/realme"
+   ],
+   "steps": [
+    {
+     "title": "App battery management",
+     "path": "Settings > Battery > Power saving settings > App battery management > Orbive (older: Settings > Battery > App battery management)",
+     "note": "Turn on Allow auto-launch and Allow background activity."
+    },
+    {
+     "title": "Pop-ups from the background",
+     "path": "Settings > Apps > Special access",
+     "note": "Needed for the cursor on some versions."
+    }
+   ]
+  },
+  "vivo": {
+   "name": "vivo Funtouch OS / OriginOS (and iQOO)",
+   "match": [
+    "vivo",
+    "iqoo"
+   ],
+   "source": [
+    "https://dontkillmyapp.com/vivo"
+   ],
+   "steps": [
+    {
+     "title": "Autostart",
+     "path": "Settings > More settings > Applications > Autostart > Orbive",
+     "note": "Older Funtouch OS: i Manager > App manager > Autostart manager."
+    },
+    {
+     "title": "High background power consumption",
+     "path": "Settings > Battery > High background power consumption > Orbive",
+     "note": "On some versions: Settings > Battery > Background power consumption management."
+    },
+    {
+     "title": "Battery optimisation",
+     "path": "Long-press Orbive > App info > Battery > Battery optimisation > Not optimised",
+     "note": "iQOO: also keep Orbive out of Game mode / Monster mode limits."
+    }
+   ]
+  },
+  "oneplus": {
+   "name": "OnePlus OxygenOS",
+   "match": [
+    "oneplus"
+   ],
+   "source": [
+    "https://dontkillmyapp.com/oneplus"
+   ],
+   "steps": [
+    {
+     "title": "Battery optimisation",
+     "path": "Settings > Battery > Battery optimization > All apps > Orbive > Don't optimize",
+     "note": "Also turn off Advanced optimization (Deep optimization) and lock Orbive in Recent apps."
+    }
+   ]
+  },
+  "oppo": {
+   "name": "OPPO ColorOS",
+   "match": [
+    "oppo"
+   ],
+   "source": [
+    "https://dontkillmyapp.com/oppo"
+   ],
+   "steps": [
+    {
+     "title": "Run in background / auto start",
+     "path": "Settings > Apps > App management > Orbive > Battery usage > Allow background activity; Allow auto start-up",
+     "note": "Names differ by ColorOS version."
+    }
+   ]
+  },
+  "google": {
+   "name": "Google Pixel / stock Android",
+   "match": [
+    "google"
+   ],
+   "source": [
+    "https://dontkillmyapp.com/google"
+   ],
+   "steps": [
+    {
+     "title": "Unrestricted battery",
+     "path": "Settings > Apps > Orbive > App battery usage > Unrestricted",
+     "note": "Older: Advanced > Battery > Background restrictions must be off."
+    }
+   ]
+  },
+  "stock": {
+   "name": "Other Android (Motorola, Nothing, ASUS, Sony and similar)",
+   "match": [
+    "motorola",
+    "nothing",
+    "asus",
+    "sony",
+    "nokia",
+    "hmd",
+    "lenovo",
+    "tecno",
+    "infinix",
+    "itel"
+   ],
+   "source": [
+    "https://dontkillmyapp.com/google"
+   ],
+   "steps": [
+    {
+     "title": "Unrestricted battery",
+     "path": "Settings > Apps > Orbive > Battery > Unrestricted (or Battery optimization > Don't optimize)",
+     "note": "These phones follow stock Android; a maker's own 'power manager' app, if present, may also need Orbive allowed."
+    }
+   ]
+  }
+ }
+}
