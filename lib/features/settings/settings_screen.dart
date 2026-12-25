@@ -90,6 +90,19 @@ class SettingsScreen extends ConsumerWidget {
                     style: TextStyle(color: cs.onSurfaceVariant),
                   ),
                   const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      await ref.read(overlayProvider.notifier).hardReset();
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Cursor reset. Every cursor and drawing was cleared and one clean cursor restarted.')),
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.restart_alt),
+                    label: const Text('Reset cursor (if it is stuck or doubled)'),
+                  ),
+                  const SizedBox(height: 8),
                   const CapsuleSettings(),
                   const SizedBox(height: 12),
                   _line(

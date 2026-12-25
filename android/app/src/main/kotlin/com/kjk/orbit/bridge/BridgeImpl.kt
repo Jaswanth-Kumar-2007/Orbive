@@ -254,6 +254,7 @@ class BridgeImpl(
             "system" to "overlay_status" -> overlay.status()
             "system" to "overlay_start" -> overlay.start()
             "system" to "overlay_stop" -> overlay.stop()
+            "system" to "overlay_reset" -> overlay.reset()
             "system" to "overlay_permission" -> overlay.openPermissionScreen()
             "system" to "consume_voice_request" -> overlay.consumeVoiceRequest()
             else -> reject("unknown_action", "Rejected: ${request.skill}/${request.action} is not allowlisted.")

@@ -108,6 +108,9 @@ object Pointer {
     private val main = Handler(Looper.getMainLooper())
     private var view: PointerView? = null
     private var wm: WindowManager? = null
+    // Every cursor window ever added and not yet removed. If one is ever lost track of (the cause of "two cursors"),
+    // hide() still removes it, because it removes all of these, not only the current one.
+    private val windows = mutableListOf<PointerView>()
     // While cursor mode or a voice session is on the arrow stays on screen, also when the microphone sleeps.
     // A "live"/"awake" flag only counts while the app's Dart side is alive (it beats every second or so). If the user quit the app,
     // those flags are stale and must not keep the arrow on screen. This also re-checks itself while the arrow is shown.
@@ -157,6 +160,7 @@ object Pointer {
         main.post {
             if (view == null) {
                 val w = app.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+                removeStray() // never two cursors: anything left over from before goes first
                 val (ox, oy, fromOrb) = orbOrBottom(app)
                 val v = PointerView(app, ox, oy)
                 val lp = WindowManager.LayoutParams(
@@ -170,7 +174,7 @@ object Pointer {
                     alpha = safeAlpha(app)
                     if (android.os.Build.VERSION.SDK_INT >= 30) layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
                 }
-                runCatching { w.addView(v, lp); view = v; wm = w; v.showGrid(gridOn) }
+                runCatching { w.addView(v, lp); view = v; wm = w; windows.add(v); v.showGrid(gridOn) }
                 // Emerges from the orb: tiny and transparent, growing as it flies out.
                 view?.fly(x, y, maxOf(ms, 650), note, fromScale = 0.25f, fromAlpha = 0f, curve = 0.28f)
             } else {
@@ -186,7 +190,9 @@ object Pointer {
     fun position(context: Context): NativeResult {
         val sc = Annotator.screen(context.applicationContext)
         val v = view
-        val attached = v != null && v.isAttachedToWindow
+        // isAttachedToWindow is false for the first moments after addView; treating that as "gone" dropped the reference
+        // to a live window, and the next move then added a second cursor. A view that was added has a parent at once.
+        val attached = v != null && (v.isAttachedToWindow || v.parent != null)
         if (!attached) { view = null }
         if (v != null && attached) {
             lastFx = (v.x() / sc.width()).coerceIn(0f, 1f)
@@ -238,6 +244,25 @@ object Pointer {
             if (it.isAttachedToWindow && s.width() > 0) { lastFx = (it.x() / s.width()).coerceIn(0f, 1f); lastFy = (it.y() / s.height()).coerceIn(0f, 1f) }
             it.stopAll(); runCatching { wm?.removeView(it) } }
         view = null
+        removeStray()
+    }
+
+    /** Removes every cursor window still on screen, including ones this object lost track of. */
+    private fun removeStray() {
+        val w = wm
+        for (v in windows.toList()) { runCatching { v.stopAll() }; runCatching { (w ?: v.context.getSystemService(Context.WINDOW_SERVICE) as WindowManager).removeView(v) } }
+        windows.clear()
+    }
+
+    /** Hard reset of the cursor: everything removed from any thread, then (if cursor mode is on) one fresh cursor. */
+    fun reset(context: Context, showAgain: Boolean) {
+        val app = context.applicationContext
+        hide()
+        main.post {
+            main.removeCallbacks(clearResult)
+            lastStatus = ""
+            if (showAgain && !PrivacyMode.on(app) && Settings.canDrawOverlays(app)) show(app)
+        }
     }
 
     private class PointerView(context: Context, private var px: Float, private var py: Float) : View(context) {

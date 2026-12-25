@@ -27,6 +27,18 @@ class OverlayController extends AsyncNotifier<OverlayState> {
 
   Future<void> refresh() async => state = AsyncData(await _read());
 
+  /// Hard reset for a stuck or doubled cursor: clears every cursor and drawing, drops the half-finished task, restarts the
+  /// cursor service and brings back one clean cursor. Voice is stopped first so nothing keeps driving the old one.
+  Future<void> hardReset() async {
+    final gw = ref.read(nativeGatewayProvider);
+    try {
+      ref.read(terminalProvider.notifier).stop();
+    } catch (_) {}
+    await gw.execute('system', 'overlay_reset');
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    await refresh();
+  }
+
   /// Turning on needs the user-granted "Display over other apps" access; if it
   /// is missing we open the system screen and the user returns to flip the switch again.
   Future<void> setEnabled(bool on) async {

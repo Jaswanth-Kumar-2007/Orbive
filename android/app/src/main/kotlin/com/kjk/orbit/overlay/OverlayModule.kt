@@ -62,6 +62,30 @@ class OverlayModule(private val context: Context) {
         return NativeResult(ok = true, data = emptyMap())
     }
 
+    /**
+     * Hard reset for a stuck or doubled cursor: removes every cursor, the stop tab and all drawings, clears any half-finished
+     * task state and the queue of commands, restarts the cursor service and puts back one clean cursor. Does nothing while
+     * privacy mode is on.
+     */
+    fun reset(): NativeResult {
+        if (PrivacyMode.on(context)) return NativeResult(ok = false, errorCode = "privacy_mode", message = "Privacy mode is on.", data = emptyMap())
+        val wanted = context.getSharedPreferences("overlay", Context.MODE_PRIVATE).getBoolean("enabled", false)
+        OverlayBus.active = false; OverlayBus.paused = false; OverlayBus.steps = 0; OverlayBus.status = "Idle"
+        OverlayBus.actions.clear()
+        StopChipState.keep = false
+        StopChip.hide()
+        runCatching { Annotator.clear() }
+        Pointer.reset(context, false)
+        if (wanted && Settings.canDrawOverlays(context)) {
+            runCatching { context.stopService(Intent(context, OverlayService::class.java)) }
+            OverlayService.instance?.let { runCatching { it.stopSelf() } }
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                runCatching { if (!PrivacyMode.on(context)) context.startForegroundService(Intent(context, OverlayService::class.java)) }
+            }, 500)
+        }
+        return NativeResult(ok = true, data = emptyMap())
+    }
+
     /** Opens the system screen where the user grants the access. We cannot grant it ourselves. */
     fun openPermissionScreen(): NativeResult {
         context.startActivity(

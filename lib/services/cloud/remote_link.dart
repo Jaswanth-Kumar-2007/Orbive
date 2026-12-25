@@ -202,7 +202,7 @@ class RemoteLink {
         'enabled': enabled,
         'email': u.email ?? '',
         'lastSeen': FieldValue.serverTimestamp(),
-      });
+      }).timeout(const Duration(seconds: 6)); // offline, Firestore waits for the network forever
     } catch (e) {
       _say('Could not reach the website link: ${e is FirebaseException ? e.code : e}');
     }

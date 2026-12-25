@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_providers.dart';
@@ -14,7 +16,7 @@ class PrivacyController extends AsyncNotifier<bool> {
   Future<bool> build() async {
     final r = await ref.read(nativeGatewayProvider).execute('system', 'privacy_status');
     PrivacyFlag.on = r.data['on'] == 'true';
-    if (PrivacyFlag.on) await _apply(true);
+    if (PrivacyFlag.on) unawaited(_apply(true));
     return PrivacyFlag.on;
   }
 
@@ -22,16 +24,18 @@ class PrivacyController extends AsyncNotifier<bool> {
     final r = await ref.read(nativeGatewayProvider).execute('system', 'privacy_set', {'on': '$on'});
     final now = r.data['on'] == 'true';
     PrivacyFlag.on = now;
-    await _apply(now);
+    // The switch follows the phone at once. Stopping the voice and telling the website can be slow or hang with no
+    // network, so they run after, never in front of, the switch.
     state = AsyncData(now);
+    unawaited(_apply(now));
   }
 
   /// The state was changed from outside the app (the notification button): bring this side in line.
   Future<void> sync(bool on) async {
     if (state.value == on && PrivacyFlag.on == on) return;
     PrivacyFlag.on = on;
-    await _apply(on);
     state = AsyncData(on);
+    unawaited(_apply(on));
   }
 
   Future<void> _apply(bool on) async {
@@ -44,7 +48,8 @@ class PrivacyController extends AsyncNotifier<bool> {
       } catch (_) {}
     }
     try {
-      await ref.read(remoteLinkProvider).privacyChanged();
+      // No internet: do not wait for the website link, the phone is already private.
+      await ref.read(remoteLinkProvider).privacyChanged().timeout(const Duration(seconds: 5));
     } catch (_) {}
     ref.read(overlayProvider.notifier).refresh();
   }

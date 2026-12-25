@@ -32,6 +32,16 @@ class OverlayService : Service() {
                 stopSelf()
                 return START_NOT_STICKY
             }
+            ACTION_RESET -> {
+                // From the notification: clear a stuck or doubled cursor without opening the app.
+                if (PrivacyMode.on(this)) { stopSelf(); return START_NOT_STICKY }
+                OverlayBus.active = false; OverlayBus.paused = false; OverlayBus.actions.clear()
+                StopChipState.keep = false; StopChip.hide()
+                runCatching { Annotator.clear() }
+                Pointer.reset(this, false)
+                if (Settings.canDrawOverlays(this)) { startInForeground(); running = true; instance = this; Pointer.reset(this, true) }
+                return START_STICKY
+            }
             ACTION_PRIVACY -> { PrivacyMode.set(this, true); stopSelf(); return START_NOT_STICKY }
             ACTION_PAUSE -> { OverlayBus.actions.add(if (OverlayBus.paused) "resume" else "pause"); return START_STICKY }
             ACTION_SLEEP -> { OverlayBus.actions.add(if (OverlayBus.awake || OverlayBus.live) "sleep" else "wake"); return START_STICKY }
@@ -69,6 +79,7 @@ class OverlayService : Service() {
             .addAction(Notification.Action.Builder(null, "Pause / Resume", action(3, ACTION_PAUSE)).build())
             .addAction(Notification.Action.Builder(null, "Sleep / Wake", action(4, ACTION_SLEEP)).build())
             .addAction(Notification.Action.Builder(null, "Stop", action(1, ACTION_STOP)).build())
+            .addAction(Notification.Action.Builder(null, "Reset cursor", action(6, ACTION_RESET)).build())
             .addAction(Notification.Action.Builder(null, "Privacy mode", action(5, ACTION_PRIVACY)).build())
             .build()
         if (Build.VERSION.SDK_INT >= 34) {
@@ -95,6 +106,7 @@ class OverlayService : Service() {
     companion object {
         const val ACTION_STOP = "com.kjk.orbit.overlay.STOP"
         const val ACTION_PRIVACY = "com.kjk.orbit.overlay.PRIVACY"
+        const val ACTION_RESET = "com.kjk.orbit.overlay.RESET"
         const val ACTION_PAUSE = "com.kjk.orbit.overlay.PAUSE"
         const val ACTION_SLEEP = "com.kjk.orbit.overlay.SLEEP"
         const val EXTRA_VOICE = "orbit_voice"
